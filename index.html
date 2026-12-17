@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CI Intake 008 Electoral Commission — Aspirant Nomination Portal 2027/29</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#1A2B6D',
+              dark: '#121E4F',
+              light: '#294099',
+            },
+            mint: {
+              soft: '#F0FDF9',
+              paper: '#BFFFF1',
+              border: '#99F6E4',
+              deep: '#0D9488',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F4F7FB;
+      background-image: radial-gradient(circle at top right, rgba(191, 255, 241, 0.45), transparent 40%);
+    }
+
+    .compact-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .field-input {
+      width: 100%;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.875rem;
+      color: #0F172A;
+      background: #FFFFFF;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: #1A2B6D;
+      box-shadow: 0 0 0 3px rgba(26, 43, 109, 0.12);
+    }
+
+    .field-input.input-error {
+      border-color: #DC2626;
+      background-color: #FEF2F2;
+    }
+
+    input[type="radio"], input[type="checkbox"] {
+      accent-color: #1A2B6D;
+    }
+
+    /* Single A4 Page Print Calibration */
+    @page {
+      size: A4 portrait;
+      margin: 10mm 12mm;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #printAreaContainer {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #officialDocumentSheet {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        background-color: transparent !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased flex flex-col">
+
+  <!-- ========================================================= -->
+  <!-- COMPACT STICKY HEADER                                     -->
+  <!-- ========================================================= -->
+  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-3xl mx-auto px-4 h-16 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Official Commission Seal -->
+        <div class="w-12 h-12 rounded-full bg-white p-0.5 shrink-0 flex items-center justify-center overflow-hidden shadow-xs">
+          <img src="ci-008-seal.png" alt="CI INT-008 Electoral Commission Seal" class="w-full h-full object-contain rounded-full" />
+        </div>
+
+        <div class="min-w-0">
+          <h1 class="font-display text-xs sm:text-sm font-extrabold text-navy tracking-tight truncate">
+            CI INTAKE 008 ELECTORAL COMMISSION
+          </h1>
+          <p class="text-[11px] text-slate-500 truncate">Aspirant Nomination Portal • 2027/29 Term</p>
+        </div>
+      </div>
+
+      <!-- Mode Switch Pill -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="commissionToggleBtn" onclick="handleCommissionToggle()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-navy hover:bg-slate-100 border border-slate-200 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-navy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span id="commissionBtnLabel">Commission Portal</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Message Banner -->
+  <div id="toastBanner" class="no-print hidden fixed bottom-4 right-4 left-4 sm:left-auto sm:w-88 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2.5 text-xs">
+    <span class="w-2 h-2 rounded-full bg-mint-paper shrink-0"></span>
+    <span id="toastMessage" class="flex-1 leading-snug">Notification</span>
+    <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-white font-bold px-1 cursor-pointer">✕</button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: CANDIDATE NOMINATION PORTAL (SLEEK & COMPACT)     -->
+  <!-- ========================================================= -->
+  <main id="candidateView" class="no-print flex-1 max-w-3xl w-full mx-auto px-4 pt-5 pb-12">
+
+    <!-- Compact Stepper Bar -->
+    <div id="stepperWrapper" class="compact-card px-4 py-3 mb-4">
+      <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-2">
+        <span id="stepTitleDisplay" class="text-navy font-bold">Welcome & Requirements</span>
+        <span id="stepRatioDisplay">Step 1 of 6</span>
+      </div>
+      <div class="grid grid-cols-6 gap-1.5">
+        <div id="seg-0" class="h-1.5 rounded-full bg-navy transition-all"></div>
+        <div id="seg-1" class="h-1.5 rounded-full bg-slate-200 transition-all"></div>
+        <div id="seg-2" class="h-1.5 rounded-full bg-slate-200 transition-all"></div>
+        <div id="seg-3" class="h-1.5 rounded-full bg-slate-200 transition-all"></div>
+        <div id="seg-4" class="h-1.5 rounded-full bg-slate-200 transition-all"></div>
+        <div id="seg-5" class="h-1.5 rounded-full bg-slate-200 transition-all"></div>
+      </div>
+    </div>
+
+    <!-- STEP 0: WELCOME NOTE -->
+    <section id="step-0" class="step-pane compact-card overflow-hidden">
+      <div class="h-2 bg-navy"></div>
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3.5">
+          <div style="width: 78px; height: 78px; flex-shrink: 0; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+            <img src="ci-008-seal.png" alt="CI INT-008 Electoral Commission Seal" style="width: 100%; height: 100%; object-fit: contain;" />
+          </div>
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded bg-mint-paper text-navy text-[10px] font-bold tracking-wider uppercase">Transparency & Fairness</span>
+            <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Aspirant Nomination Form 2027/29</h2>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Welcome to the <strong>CI Intake 008 Electoral Commission</strong> online nomination portal. Complete all sections accurately in <strong>BLOCK LETTERS</strong>. Once submitted, your nomination is securely registered for Commission verification and official hardcopy printing.
+        </p>
+
+        <div class="bg-mint-soft border border-mint-border rounded-xl p-3.5 space-y-2">
+          <p class="text-xs font-bold text-navy uppercase tracking-wide">Checklist Before You Start:</p>
+          <ul class="text-xs text-slate-700 space-y-1.5">
+            <li class="flex items-start gap-2">
+              <span class="text-navy font-bold">✓</span>
+              <span><strong>Passport Photo:</strong> Clear, high-resolution portrait image (JPG/PNG) suitable for official form & ballot paper printing.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-navy font-bold">✓</span>
+              <span><strong>1 Proposer & 2 Seconders:</strong> Their Force Numbers, Ranks, Full Names & WhatsApp contacts.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-navy font-bold">✓</span>
+              <span><strong>Signature Image:</strong> Sign clearly with a dark pen on <strong>plain white paper</strong>, capture in bright lighting, and crop tightly.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pt-1 flex items-center justify-between">
+          <span class="text-[11px] text-slate-400">Takes ~2 minutes</span>
+          <button type="button" onclick="goToStep(1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-navy hover:bg-navy-dark text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer">
+            <span>Start Nomination</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1: SECTION A - ASPIRANT PARTICULARS -->
+    <section id="step-1" class="step-pane hidden compact-card overflow-hidden">
+      <div class="bg-navy px-4 py-2.5 text-white flex items-center justify-between">
+        <h2 class="font-display text-xs sm:text-sm font-bold uppercase tracking-wide">Section A: Aspirant Particulars (Block Letters)</h2>
+        <span class="text-[11px] text-mint-paper font-medium">All fields required</span>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="forceNumber" class="block text-xs font-semibold text-slate-700 mb-1">Force Number <span class="text-red-600">*</span></label>
+            <input type="text" id="forceNumber" data-req="true" placeholder="e.g. 76322" oninput="syncLivePreview()" class="field-input uppercase" />
+          </div>
+          <div>
+            <label for="rankFullName" class="block text-xs font-semibold text-slate-700 mb-1">Rank and Full Name <span class="text-red-600">*</span></label>
+            <input type="text" id="rankFullName" data-req="true" placeholder="e.g. DC JOHN DOE" oninput="syncLivePreview()" class="field-input uppercase" />
+          </div>
+          <div>
+            <label for="currentStation" class="block text-xs font-semibold text-slate-700 mb-1">Current Station / Unit <span class="text-red-600">*</span></label>
+            <input type="text" id="currentStation" data-req="true" placeholder="e.g. KAMPALA CENTRAL" class="field-input uppercase" />
+          </div>
+          <div>
+            <label for="primaryPhone" class="block text-xs font-semibold text-slate-700 mb-1">Primary Phone (WhatsApp) <span class="text-red-600">*</span></label>
+            <input type="tel" id="primaryPhone" data-req="true" placeholder="e.g. 0772123456" class="field-input" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="emailAddress" class="block text-xs font-semibold text-slate-700 mb-1">Email Address <span class="text-red-600">*</span></label>
+            <input type="email" id="emailAddress" data-req="true" placeholder="aspirant@example.com" class="field-input" />
+          </div>
+        </div>
+
+        <!-- Compact Passport Upload Row -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <p class="text-xs font-bold text-slate-800">Passport Photo <span class="text-red-600">*</span></p>
+            <p class="text-[11px] text-slate-500">High-resolution portrait preserved for official form & ballot printing.</p>
+            <label for="passportInput" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-navy border border-slate-300 text-xs font-semibold cursor-pointer transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <span id="passportBtnText">Choose Photo</span>
+            </label>
+            <input type="file" id="passportInput" accept="image/*" class="hidden" onchange="processImageFile(event, 'passport')" />
+          </div>
+
+          <div id="passportThumbWrap" class="hidden items-center gap-2.5 bg-white p-1.5 rounded-lg border border-slate-200">
+            <img id="passportThumb" src="" alt="Passport" class="w-14 h-16 object-cover rounded border border-slate-200" />
+            <button type="button" onclick="removeImage('passport')" class="text-[11px] text-red-600 hover:underline font-medium pr-1 cursor-pointer">Remove</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button type="button" onclick="goToStep(0)" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer">Back</button>
+          <button type="button" onclick="nextFromStep1()" class="px-5 py-2 rounded-lg bg-navy hover:bg-navy-dark text-white text-xs font-semibold shadow-xs cursor-pointer">Next: Position</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: SECTION B - ELECTORAL POSITION SOUGHT -->
+    <section id="step-2" class="step-pane hidden compact-card overflow-hidden">
+      <div class="bg-navy px-4 py-2.5 text-white flex items-center justify-between">
+        <h2 class="font-display text-xs sm:text-sm font-bold uppercase tracking-wide">Section B: Electoral Position Sought</h2>
+        <span class="text-[11px] text-mint-paper font-medium">Select one (1)</span>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4">
+        <p class="text-xs text-slate-600">Select the single elective office you are contesting for the 2027/29 Leadership Term:</p>
+
+        <div id="positionRadioGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button type="button" onclick="goToStep(1)" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer">Back</button>
+          <button type="button" onclick="nextFromStep2()" class="px-5 py-2 rounded-lg bg-navy hover:bg-navy-dark text-white text-xs font-semibold shadow-xs cursor-pointer">Next: Proposers</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: SECTION C - PROPOSERS AND SECONDERS -->
+    <section id="step-3" class="step-pane hidden compact-card overflow-hidden">
+      <div class="bg-navy px-4 py-2.5 text-white flex items-center justify-between">
+        <h2 class="font-display text-xs sm:text-sm font-bold uppercase tracking-wide">Section C: Proposers and Seconders</h2>
+        <span class="text-[11px] text-mint-paper font-medium">CI Intake 008 Members</span>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-3.5">
+        <p class="text-xs text-slate-600">Provide verified details for <strong>1 Proposer</strong> and <strong>2 Seconders</strong> in good standing.</p>
+
+        <!-- Proposer -->
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-navy">1. Proposer <span class="text-red-600">*</span></p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input type="text" id="propForce" data-req="true" placeholder="Force Number" class="field-input uppercase" />
+            <input type="text" id="propName" data-req="true" placeholder="Rank and Full Name" class="field-input uppercase" />
+            <input type="tel" id="propContact" data-req="true" placeholder="WhatsApp (e.g. 07...)" class="field-input" />
+          </div>
+        </div>
+
+        <!-- Seconder 1 -->
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-navy">2. Seconder 1 <span class="text-red-600">*</span></p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input type="text" id="sec1Force" data-req="true" placeholder="Force Number" class="field-input uppercase" />
+            <input type="text" id="sec1Name" data-req="true" placeholder="Rank and Full Name" class="field-input uppercase" />
+            <input type="tel" id="sec1Contact" data-req="true" placeholder="WhatsApp (e.g. 07...)" class="field-input" />
+          </div>
+        </div>
+
+        <!-- Seconder 2 -->
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-navy">3. Seconder 2 <span class="text-red-600">*</span></p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input type="text" id="sec2Force" data-req="true" placeholder="Force Number" class="field-input uppercase" />
+            <input type="text" id="sec2Name" data-req="true" placeholder="Rank and Full Name" class="field-input uppercase" />
+            <input type="tel" id="sec2Contact" data-req="true" placeholder="WhatsApp (e.g. 07...)" class="field-input" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button type="button" onclick="goToStep(2)" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer">Back</button>
+          <button type="button" onclick="nextFromStep3()" class="px-5 py-2 rounded-lg bg-navy hover:bg-navy-dark text-white text-xs font-semibold shadow-xs cursor-pointer">Next: Declaration & Preview</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: SECTION D - DECLARATION, SIGNATURE & LIVE PREVIEW -->
+    <section id="step-4" class="step-pane hidden space-y-4">
+      <div class="compact-card overflow-hidden">
+        <div class="bg-navy px-4 py-2.5 text-white flex items-center justify-between">
+          <h2 class="font-display text-xs sm:text-sm font-bold uppercase tracking-wide">Section D: Declaration, Signature & Preview</h2>
+          <span class="text-[11px] text-mint-paper font-medium">Final Verification</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- Auto-populated Declaration -->
+          <div class="p-3.5 rounded-xl bg-mint-soft border border-mint-border text-xs sm:text-sm text-slate-800 leading-relaxed">
+            “I, <strong id="declNamePreview" class="text-navy underline decoration-mint-deep underline-offset-2">[NO. & ASPIRANT NAME]</strong>, hereby consent to my nomination for the position of <strong id="declPosPreview" class="text-navy">[POSITION]</strong> for the Leadership term 2027/29. I confirm that I am a member of CI Intake 008, in good standing, that the information provided above is accurate, and that I will abide by the Electoral Guidelines and accept the official election results.”
+          </div>
+
+          <!-- Mandatory Consent Checkbox -->
+          <label for="consentCheck" class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-navy/40 bg-slate-50/70 cursor-pointer">
+            <input type="checkbox" id="consentCheck" class="mt-0.5 w-4 h-4 rounded shrink-0" />
+            <span class="text-xs font-medium text-slate-800 leading-snug">
+              I have read the declaration above, confirm that all particulars are true and accurate, and consent to my nomination. <span class="text-red-600">*</span>
+            </span>
+          </label>
+
+          <!-- Signature Image Upload -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <p class="text-xs font-bold text-slate-800">Aspirant Signature Image <span class="text-red-600">*</span></p>
+              <p class="text-[11px] text-slate-500">Sign with dark ink on plain white paper, photograph clearly & crop tightly.</p>
+              <label for="signatureInput" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-navy border border-slate-300 text-xs font-semibold cursor-pointer transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                </svg>
+                <span id="signatureBtnText">Upload Signature</span>
+              </label>
+              <input type="file" id="signatureInput" accept="image/*" class="hidden" onchange="processImageFile(event, 'signature')" />
+            </div>
+
+            <div id="signatureThumbWrap" class="hidden items-center gap-2.5 bg-white p-1.5 rounded-lg border border-slate-200">
+              <img id="signatureThumb" src="" alt="Signature" class="h-11 max-w-[130px] object-contain rounded border border-slate-200 px-1.5" />
+              <button type="button" onclick="removeImage('signature')" class="text-[11px] text-red-600 hover:underline font-medium pr-1 cursor-pointer">Remove</button>
+            </div>
+          </div>
+
+          <!-- Pre-Submission Official Sheet Preview Toggle -->
+          <div class="pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100">
+            <button type="button" onclick="togglePreSubmitPreview()" id="prePreviewToggleBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-mint-paper/80 hover:bg-mint-paper text-navy border border-mint-deep/30 text-xs font-bold cursor-pointer transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span id="prePreviewBtnLabel">Preview My Filled Form Before Submitting</span>
+            </button>
+
+            <div class="flex items-center gap-2 ml-auto">
+              <button type="button" onclick="goToStep(3)" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer">Back</button>
+              <button type="button" id="finalSubmitBtn" onclick="submitNomination()" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-navy hover:bg-navy-dark text-white text-xs sm:text-sm font-bold shadow-sm cursor-pointer transition">
+                <span>Submit Nomination</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5: CLOSING NOTE & RECEIPT -->
+    <section id="step-5" class="step-pane hidden compact-card overflow-hidden">
+      <div class="h-2 bg-mint-deep"></div>
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-mint-paper text-navy flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-mint-deep">Official Receipt • Stored Centrally</span>
+            <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">Nomination Successfully Submitted</h2>
+            <p id="receiptRefBadge" class="text-xs font-semibold text-navy mt-0.5">Ref: EC008-2027-XXXX</p>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-mint-soft border border-mint-border text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed">
+          <p class="font-bold text-navy">Closing Note — CI Intake 008 Electoral Commission:</p>
+          <p>
+            Thank you for submitting your nomination for the <strong>2027/29 Leadership Term</strong>. Your particulars, passport photo, proposers, and signed declaration have been safely logged in the Electoral Commission registry for verification and hardcopy printing on our official stock.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-navy hover:bg-navy-dark text-white text-xs font-semibold shadow-xs cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>Print / Save My Copy</span>
+          </button>
+
+          <button type="button" onclick="toggleMintStockPreview()" class="mint-toggle-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-mint-paper/80 hover:bg-mint-paper text-navy border border-mint-deep/30 text-xs font-semibold cursor-pointer">
+            <span>Preview on RGB(191,255,241) Stock</span>
+          </button>
+
+          <button type="button" onclick="resetCandidateForm()" class="text-xs font-semibold text-navy hover:underline px-2 py-1.5 cursor-pointer ml-auto">
+            Submit Another Nomination
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: ELECTORAL COMMISSION ADMIN REGISTRY PORTAL        -->
+  <!-- ========================================================= -->
+  <section id="commissionView" class="no-print hidden flex-1 max-w-5xl w-full mx-auto px-4 pt-5 pb-12 space-y-4">
+    <div class="compact-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-navy text-white text-[10px] font-bold uppercase tracking-wider">Electoral Commission Registry • Read-Only</span>
+          <span id="totalSubmissionsBadge" class="px-2 py-0.5 rounded bg-mint-paper text-navy text-xs font-bold">0 Nominations</span>
+        </div>
+        <h2 class="font-display text-lg font-extrabold text-slate-900 mt-1">Submitted Aspirant Nominations (2027/29)</h2>
+        <p class="text-xs text-slate-500">Select any candidate below to print their A4 hardcopy or download their high-resolution ballot photo.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <input type="text" id="searchCandidateInput" oninput="renderSubmissionsTable()" placeholder="Search Name or Force No..." class="field-input text-xs py-1.5 w-44 sm:w-52" />
+        <select id="positionFilterSelect" onchange="renderSubmissionsTable()" class="field-input text-xs py-1.5 w-auto">
+          <option value="ALL">All Positions</option>
+        </select>
+        <button type="button" onclick="refreshRegistryRecords()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-navy border border-slate-300 text-xs font-semibold cursor-pointer">
+          Refresh
+        </button>
+        <button type="button" onclick="switchToCandidateView()" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer">
+          Exit Admin View
+        </button>
+      </div>
+    </div>
+
+    <!-- Submissions List Table -->
+    <div class="compact-card overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
+              <th class="py-2.5 px-3 font-bold">Photo</th>
+              <th class="py-2.5 px-3 font-bold">Force No. & Aspirant</th>
+              <th class="py-2.5 px-3 font-bold">Position Sought</th>
+              <th class="py-2.5 px-3 font-bold hidden md:table-cell">Current Station</th>
+              <th class="py-2.5 px-3 font-bold hidden md:table-cell">WhatsApp</th>
+              <th class="py-2.5 px-3 font-bold hidden sm:table-cell">Submitted</th>
+              <th class="py-2.5 px-3 font-bold text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="submissionsTableBody" class="divide-y divide-slate-100">
+            <tr>
+              <td colspan="7" class="py-8 text-center text-slate-400">Loading submitted nominations...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Selected Candidate Print Toolbar -->
+    <div id="adminPrintToolbar" class="hidden compact-card p-3.5 bg-mint-soft border-mint-border flex flex-wrap items-center justify-between gap-2">
+      <div class="text-xs">
+        <span class="font-bold text-navy">Selected Record:</span>
+        <span id="adminSelectedName" class="font-semibold text-slate-800">—</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a id="adminDownloadBallotPhotoBtn" href="#" target="_blank" rel="noopener" class="hidden px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-navy border border-slate-300 text-xs font-semibold">
+          Download Ballot Photo
+        </a>
+        <button type="button" onclick="toggleMintStockPreview()" class="mint-toggle-btn px-3 py-1.5 rounded-lg bg-white hover:bg-mint-paper text-navy border border-mint-deep/30 text-xs font-semibold cursor-pointer">
+          Preview on RGB(191,255,241) Stock
+        </button>
+        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-navy hover:bg-navy-dark text-white text-xs font-bold shadow-xs cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Print Official A4 Form</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- OFFICIAL SINGLE-PAGE A4 NOMINATION SHEET (PREVIEW/PRINT)  -->
+  <!-- ========================================================= -->
+  <div id="printAreaContainer" class="hidden max-w-3xl mx-auto px-4 pb-12">
+    <div id="officialDocumentSheet" class="bg-white border border-slate-300 rounded-xl shadow-sm p-6 sm:p-8 text-slate-900 transition-colors">
+
+      <!-- Official Sheet Header with Your Seal -->
+      <div class="flex items-center gap-4 pb-3.5 mb-4 border-b-2 border-navy">
+        <div style="width: 78px; height: 78px; flex-shrink: 0; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+          <img src="ci-008-seal.png" alt="CI INT-008 Electoral Commission Seal" style="width: 100%; height: 100%; object-fit: contain;" />
+        </div>
+        <div>
+          <h1 class="font-display text-base sm:text-lg font-extrabold text-navy tracking-tight leading-tight">
+            CI INTAKE 008 ELECTORAL COMMISSION
+          </h1>
+          <h2 class="font-display text-xs sm:text-sm font-bold text-slate-900 mt-0.5">
+            ASPIRANT NOMINATION FORM 2027/29
+          </h2>
+          <p class="text-[11px] italic text-slate-600 mt-0.5">
+            Transparency and Fairness  |  Official Candidate Nomination Record  |  Ref: <span id="docRefCode" class="font-semibold">PENDING</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- SECTION A TABLE (LARGE PASSPORT PHOTO FILLING CELL) -->
+      <div class="bg-navy text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1">
+        Section A: Aspirant Particulars (Block Letters)
+      </div>
+      <table class="w-full border-collapse border border-slate-500 text-xs mb-3.5">
+        <tbody>
+          <tr>
+            <td class="border border-slate-500 px-2.5 py-2 font-bold w-44">Force Number:</td>
+            <td id="docForceNumber" class="border border-slate-500 px-2.5 py-2 font-semibold">—</td>
+            <td rowspan="5" class="border border-slate-500 p-1.5 w-40 text-center align-middle">
+              <img id="docPassportImg" src="" alt="Passport Photo" class="hidden w-36 h-44 object-cover mx-auto border border-slate-300" />
+              <span id="docPassportPlaceholder" class="text-[10px] text-slate-400">Passport Photo</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-slate-500 px-2.5 py-2 font-bold">Rank and Full Name:</td>
+            <td id="docRankFullName" class="border border-slate-500 px-2.5 py-2 font-bold">—</td>
+          </tr>
+          <tr>
+            <td class="border border-slate-500 px-2.5 py-2 font-bold">Current Station:</td>
+            <td id="docCurrentStation" class="border border-slate-500 px-2.5 py-2">—</td>
+          </tr>
+          <tr>
+            <td class="border border-slate-500 px-2.5 py-2 font-bold">Primary Phone (WhatsApp):</td>
+            <td id="docPrimaryPhone" class="border border-slate-500 px-2.5 py-2">—</td>
+          </tr>
+          <tr>
+            <td class="border border-slate-500 px-2.5 py-2 font-bold">Email Address:</td>
+            <td id="docEmailAddress" class="border border-slate-500 px-2.5 py-2">—</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- SECTION B TABLE -->
+      <div class="bg-navy text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1">
+        Section B: Electoral Position Sought (Tick One)
+      </div>
+      <table class="w-full border-collapse border border-slate-500 text-xs mb-3.5">
+        <tbody id="docPositionsTableBody"></tbody>
+      </table>
+
+      <!-- SECTION C TABLE -->
+      <div class="bg-navy text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1">
+        Section C: Proposers and Seconders
+      </div>
+      <table class="w-full border-collapse border border-slate-500 text-xs mb-3.5">
+        <thead>
+          <tr class="bg-slate-100/80 text-navy">
+            <th class="border border-slate-500 px-2 py-1 text-left font-bold w-24">Role</th>
+            <th class="border border-slate-500 px-2 py-1 text-left font-bold w-32">Force Number</th>
+            <th class="border border-slate-500 px-2 py-1 text-left font-bold">Rank and Full Name</th>
+            <th class="border border-slate-500 px-2 py-1 text-left font-bold w-36">Contact (WhatsApp)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border border-slate-500 px-2 py-1.5 font-bold">Proposer</td>
+            <td id="docPropForce" class="border border-slate-500 px-2 py-1.5">—</td>
+            <td id="docPropName" class="border border-slate-500 px-2 py-1.5">—</td>
+            <td id="docPropContact" class="border border-slate-500 px-2 py-1.5">—</td>
+          </tr>
+          <tr>
+            <td class="border border-slate-500 px-2 py-1.5 font-bold">Seconder 1</td>
+            <td id="docSec1Force" class="border border-slate-500 px-2 py-1.5">—</td>
+            <td id="docSec1Name" class="border border-slate-500 px-2 py-1.5">—</td>
+            <td id="docSec1Contact" class="border border-slate-500 px-2 py-1.5">—</td>
+          </tr>
+          <tr>
+            <td class="border border-slate-500 px-2 py-1.5 font-bold">Seconder 2</td>
+            <td id="docSec2Force" class="border border-slate-500 px-2 py-1.5">—</td>
+            <td id="docSec2Name" class="border border-slate-500 px-2 py-1.5">—</td>
+            <td id="docSec2Contact" class="border border-slate-500 px-2 py-1.5">—</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- SECTION D DECLARATION & SIGNATURE (SIGNATURE AFTER LABEL, ALL ON ONE LINE) -->
+      <div class="bg-navy text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1">
+        Section D: Aspirant Declaration and Consent
+      </div>
+      <div class="border border-slate-500 p-3 text-xs">
+        <p class="leading-relaxed text-justify mb-5">
+          I, <strong id="docDeclName" class="underline">No. ____ ____________________</strong>, hereby consent to my nomination for the position marked above for the Leadership term 2027/29. I confirm that I am a member of CI Intake 008, in good standing, that the information provided above is accurate, and that I will abide by the Electoral Guidelines and accept the official election results.
+        </p>
+
+        <div class="flex flex-wrap sm:flex-nowrap items-end justify-between gap-4 pt-1">
+          <div class="flex items-end gap-2 flex-1 min-w-0">
+            <span class="font-bold whitespace-nowrap">Signature of Aspirant:</span>
+            <div class="inline-flex items-end justify-center border-b border-slate-800 min-w-[160px] h-10 px-2">
+              <img
+                id="docSignatureImg"
+                src=""
+                alt="Aspirant Signature"
+                class="hidden max-h-10 w-auto max-w-[150px] object-contain"
+              />
+            </div>
+          </div>
+
+          <div class="font-bold whitespace-nowrap shrink-0">
+            Date: <span id="docSubmittedDate" class="font-normal underline">—</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- COMMISSION ACCESS PIN MODAL (NO HINT DISPLAYED)           -->
+  <!-- ========================================================= -->
+  <div id="pinModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-base font-bold text-navy">Commission Portal Access</h3>
+        <button type="button" onclick="closePinModal()" class="text-slate-400 hover:text-slate-700 font-bold cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Enter the authorized Electoral Commission PIN to access the nomination registry and print official hardcopies.
+      </p>
+      <div>
+        <input type="password" id="pinInput" maxlength="20" placeholder="Enter Commissioner PIN" onkeydown="if(event.key==='Enter') verifyCommissionPin()" class="field-input text-center tracking-widest text-base" />
+        <p id="pinErrorMsg" class="hidden text-xs text-red-600 mt-1.5 font-medium">Invalid Commission PIN. Please try again.</p>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closePinModal()" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Cancel</button>
+        <button type="button" id="unlockPinBtn" onclick="verifyCommissionPin()" class="px-4 py-2 rounded-lg bg-navy hover:bg-navy-dark text-white text-xs font-semibold cursor-pointer">Unlock Registry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compact Footer -->
+  <footer class="no-print mt-auto py-4 text-center text-[11px] text-slate-400">
+    CI Intake 008 Electoral Commission • Official Nomination Portal (2027/29 Leadership Term)
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- GOOGLE APPS SCRIPT CONFIGURATION & APPLICATION LOGIC      -->
+  <!-- ========================================================= -->
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxMt1sU4VEmgi0-UUvzNXRiH6RkqRqsB-g6TzmZv5e1gzaL4ndQlbVW77i1Xh0IRiXGhQ/exec";
+
+    const ELECTORAL_POSITIONS = [
+      'Intake President / Chairperson',
+      'National Coordinator',
+      'Vice President / Vice Chairperson',
+      'Public Relations Officer',
+      'General Secretary',
+      'Male Advisor',
+      'Deputy General Secretary',
+      'Female Advisor',
+      'Treasurer',
+      'Welfare and Disciplinary Chairperson',
+      'Deputy Treasurer',
+      'DeputyWelfare and Disciplinary Chairperson'
+    ];
+
+    const STEP_NAMES = [
+      'Welcome & Requirements',
+      'Section A: Aspirant Particulars',
+      'Section B: Electoral Position Sought',
+      'Section C: Proposers and Seconders',
+      'Section D: Declaration & Preview',
+      'Submission Receipt & Print'
+    ];
+
+    let currentStep = 0;
+    let passportCompressed = '';
+    let signatureCompressed = '';
+    let isPreSubmitPreviewOpen = false;
+    let isMintPaperMode = false;
+    let activeCommissionPin = '';
+    window.allNominations = [];
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('positionRadioGrid');
+      ELECTORAL_POSITIONS.forEach((pos) => {
+        const label = document.createElement('label');
+        label.className = 'flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:border-navy/50 hover:bg-mint-soft/50 cursor-pointer transition';
+        label.innerHTML = `
+          <input type="radio" name="electoralPosition" value="${pos}" class="w-4 h-4 shrink-0" onchange="syncLivePreview()" />
+          <span class="text-xs font-medium text-slate-800">${pos}</span>
+        `;
+        grid.appendChild(label);
+      });
+
+      const filterSelect = document.getElementById('positionFilterSelect');
+      ELECTORAL_POSITIONS.forEach((pos) => {
+        const opt = document.createElement('option');
+        opt.value = pos;
+        opt.textContent = pos;
+        filterSelect.appendChild(opt);
+      });
+    });
+
+    // =============================================================
+    // FORMATTING & IMAGE NORMALIZATION HELPERS
+    // =============================================================
+    function formatPhoneNumber(raw) {
+      let s = String(raw || '').trim();
+      if (!s || s.toUpperCase().includes('ERROR')) return '—';
+      if (s.startsWith("'")) s = s.slice(1).trim();
+      s = s.replace(/\s+/g, '');
+      if (s.startsWith('+256')) s = '0' + s.slice(4);
+      else if (s.startsWith('256') && s.length >= 12) s = '0' + s.slice(3);
+      else if (/^7\d{8}$/.test(s)) s = '0' + s;
+      return s;
+    }
+
+    function extractDriveFileId(url) {
+      const val = String(url || '').trim();
+      const idMatch =
+        val.match(/[?&]id=([a-zA-Z0-9_-]+)/) ||
+        val.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      return idMatch && idMatch[1] ? idMatch[1] : '';
+    }
+
+    function normalizeImageUrl(url) {
+      const val = String(url || '').trim();
+      if (!val) return '';
+      if (val.startsWith('data:image/')) return val;
+      const fileId = extractDriveFileId(val);
+      return fileId ? `https://lh3.googleusercontent.com/d/${fileId}` : val;
+    }
+
+    function getDirectDownloadUrl(url) {
+      const val = String(url || '').trim();
+      if (!val) return '';
+      if (val.startsWith('data:image/')) return val;
+      const fileId = extractDriveFileId(val);
+      return fileId ? `https://drive.google.com/uc?export=download&id=${fileId}` : val;
+    }
+
+    function formatDeclarationIdentity(forceNo, fullName) {
+      const f = String(forceNo || '').trim().toUpperCase();
+      const n = String(fullName || '').trim().toUpperCase();
+      if (f && n) return `No. ${f} ${n}`;
+      if (n) return n;
+      if (f) return `No. ${f}`;
+      return '';
+    }
+
+    function formatDisplayDate(rawDate) {
+      if (!rawDate) return '—';
+      const parsed = new Date(rawDate);
+      if (!isNaN(parsed.getTime())) {
+        return parsed.toLocaleDateString('en-GB', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        });
+      }
+      return String(rawDate).split('T')[0];
+    }
+
+    // =============================================================
+    // STEP NAVIGATION
+    // =============================================================
+    function goToStep(step) {
+      document.querySelectorAll('.step-pane').forEach((pane) => pane.classList.add('hidden'));
+      document.getElementById(`step-${step}`).classList.remove('hidden');
+      currentStep = step;
+
+      document.getElementById('stepTitleDisplay').textContent = STEP_NAMES[step];
+      document.getElementById('stepRatioDisplay').textContent = `Step ${step + 1} of 6`;
+
+      for (let i = 0; i < 6; i++) {
+        const seg = document.getElementById(`seg-${i}`);
+        seg.className = i <= step
+          ? 'h-1.5 rounded-full bg-navy transition-all'
+          : 'h-1.5 rounded-full bg-slate-200 transition-all';
+      }
+
+      if (step === 4) {
+        syncLivePreview();
+        document.getElementById('printAreaContainer').classList.toggle('hidden', !isPreSubmitPreviewOpen);
+      } else if (step === 5) {
+        document.getElementById('printAreaContainer').classList.remove('hidden');
+      } else {
+        document.getElementById('printAreaContainer').classList.add('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =============================================================
+    // CLIENT-SIDE HIGH-RES IMAGE PROCESSING (BALLOT-READY)
+    // =============================================================
+    function processImageFile(event, kind) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast('Please select a valid image file (JPG or PNG).');
+        event.target.value = '';
+        return;
+      }
+
+      // High resolution (1200px max width, 0.95 quality) so ballot photos remain crisp in Drive
+      const maxWidth = kind === 'passport' ? 1200 : 700;
+      const quality = kind === 'passport' ? 0.95 : 0.90;
+      const reader = new FileReader();
+
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, width, height);
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+
+          if (kind === 'passport') {
+            passportCompressed = compressedDataUrl;
+            document.getElementById('passportThumb').src = compressedDataUrl;
+            document.getElementById('passportThumbWrap').classList.remove('hidden');
+            document.getElementById('passportThumbWrap').classList.add('flex');
+            document.getElementById('passportBtnText').textContent = 'Change Photo';
+          } else {
+            signatureCompressed = compressedDataUrl;
+            document.getElementById('signatureThumb').src = compressedDataUrl;
+            document.getElementById('signatureThumbWrap').classList.remove('hidden');
+            document.getElementById('signatureThumbWrap').classList.add('flex');
+            document.getElementById('signatureBtnText').textContent = 'Change Signature';
+          }
+          syncLivePreview();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeImage(kind) {
+      if (kind === 'passport') {
+        passportCompressed = '';
+        document.getElementById('passportInput').value = '';
+        document.getElementById('passportThumbWrap').classList.add('hidden');
+        document.getElementById('passportThumbWrap').classList.remove('flex');
+        document.getElementById('passportBtnText').textContent = 'Choose Photo';
+      } else {
+        signatureCompressed = '';
+        document.getElementById('signatureInput').value = '';
+        document.getElementById('signatureThumbWrap').classList.add('hidden');
+        document.getElementById('signatureThumbWrap').classList.remove('flex');
+        document.getElementById('signatureBtnText').textContent = 'Upload Signature';
+      }
+      syncLivePreview();
+    }
+
+    // =============================================================
+    // STEP VALIDATION & LIVE PREVIEW SYNC
+    // =============================================================
+    function validateFields(ids) {
+      let valid = true;
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        const val = (el.value || '').trim();
+        let fieldOk = val.length > 0;
+        if (fieldOk && el.type === 'email') {
+          fieldOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+        }
+        el.classList.toggle('input-error', !fieldOk);
+        if (!fieldOk) valid = false;
+      });
+      return valid;
+    }
+
+    function nextFromStep1() {
+      const ok = validateFields(['forceNumber', 'rankFullName', 'currentStation', 'primaryPhone', 'emailAddress']);
+      if (!ok) {
+        showToast('Please complete all required particulars in Section A.');
+        return;
+      }
+      if (!passportCompressed) {
+        showToast('Please upload your Passport Photo before continuing.');
+        return;
+      }
+      goToStep(2);
+    }
+
+    function nextFromStep2() {
+      const selected = document.querySelector('input[name="electoralPosition"]:checked');
+      if (!selected) {
+        showToast('Please select one (1) electoral position.');
+        return;
+      }
+      goToStep(3);
+    }
+
+    function nextFromStep3() {
+      const ok = validateFields([
+        'propForce', 'propName', 'propContact',
+        'sec1Force', 'sec1Name', 'sec1Contact',
+        'sec2Force', 'sec2Name', 'sec2Contact'
+      ]);
+      if (!ok) {
+        showToast('Please fill in all details for your Proposer and 2 Seconders.');
+        return;
+      }
+      goToStep(4);
+    }
+
+    function getSelectedPosition() {
+      const el = document.querySelector('input[name="electoralPosition"]:checked');
+      return el ? el.value : '';
+    }
+
+    function gatherFormRecord() {
+      const now = new Date();
+      return {
+        refCode: `EC008-2027-${Math.floor(1000 + Math.random() * 9000)}`,
+        forceNumber: document.getElementById('forceNumber').value.trim().toUpperCase(),
+        rankFullName: document.getElementById('rankFullName').value.trim().toUpperCase(),
+        currentStation: document.getElementById('currentStation').value.trim().toUpperCase(),
+        primaryPhone: formatPhoneNumber(document.getElementById('primaryPhone').value),
+        emailAddress: document.getElementById('emailAddress').value.trim().toLowerCase(),
+        positionSought: getSelectedPosition(),
+        proposerForce: document.getElementById('propForce').value.trim().toUpperCase(),
+        proposerName: document.getElementById('propName').value.trim().toUpperCase(),
+        proposerContact: formatPhoneNumber(document.getElementById('propContact').value),
+        seconder1Force: document.getElementById('sec1Force').value.trim().toUpperCase(),
+        seconder1Name: document.getElementById('sec1Name').value.trim().toUpperCase(),
+        seconder1Contact: formatPhoneNumber(document.getElementById('sec1Contact').value),
+        seconder2Force: document.getElementById('sec2Force').value.trim().toUpperCase(),
+        seconder2Name: document.getElementById('sec2Name').value.trim().toUpperCase(),
+        seconder2Contact: formatPhoneNumber(document.getElementById('sec2Contact').value),
+        passportPhoto: passportCompressed,
+        signaturePhoto: signatureCompressed,
+        submittedDateText: now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+      };
+    }
+
+    function syncLivePreview() {
+      const forceVal = document.getElementById('forceNumber').value;
+      const nameVal = document.getElementById('rankFullName').value;
+      const posVal = getSelectedPosition();
+      const declIdentity = formatDeclarationIdentity(forceVal, nameVal);
+
+      document.getElementById('declNamePreview').textContent = declIdentity || '[NO. & ASPIRANT NAME]';
+      document.getElementById('declPosPreview').textContent = posVal || '[POSITION]';
+      populateOfficialDocument(gatherFormRecord());
+    }
+
+    function populateOfficialDocument(rec) {
+      document.getElementById('docRefCode').textContent = rec.refCode || 'PENDING';
+      document.getElementById('docForceNumber').textContent = rec.forceNumber || '—';
+      document.getElementById('docRankFullName').textContent = rec.rankFullName || '—';
+      document.getElementById('docCurrentStation').textContent = rec.currentStation || '—';
+      document.getElementById('docPrimaryPhone').textContent = formatPhoneNumber(rec.primaryPhone);
+      document.getElementById('docEmailAddress').textContent = rec.emailAddress || '—';
+
+      const pImg = document.getElementById('docPassportImg');
+      const pHolder = document.getElementById('docPassportPlaceholder');
+      const photoSrc = normalizeImageUrl(rec.passportPhoto);
+      if (photoSrc) {
+        pImg.onerror = function () {
+          pImg.classList.add('hidden');
+          pHolder.classList.remove('hidden');
+        };
+        pImg.src = photoSrc;
+        pImg.classList.remove('hidden');
+        pHolder.classList.add('hidden');
+      } else {
+        pImg.classList.add('hidden');
+        pHolder.classList.remove('hidden');
+      }
+
+      const tbody = document.getElementById('docPositionsTableBody');
+      tbody.innerHTML = '';
+      for (let i = 0; i < ELECTORAL_POSITIONS.length; i += 2) {
+        const leftPos = ELECTORAL_POSITIONS[i];
+        const rightPos = ELECTORAL_POSITIONS[i + 1] || '';
+        const leftSelected = rec.positionSought === leftPos;
+        const rightSelected = rightPos && rec.positionSought === rightPos;
+
+        const leftMark = leftSelected
+          ? '<span class="inline-block text-xl font-extrabold leading-none text-navy">✓</span>'
+          : '';
+        const rightMark = rightSelected
+          ? '<span class="inline-block text-xl font-extrabold leading-none text-navy">✓</span>'
+          : '';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="border border-slate-500 px-2 py-1 text-center align-middle w-10">${leftMark}</td>
+          <td class="border border-slate-500 px-2.5 py-1 ${leftSelected ? 'font-bold text-navy' : ''}">${leftPos}</td>
+          <td class="border border-slate-500 px-2 py-1 text-center align-middle w-10">${rightMark}</td>
+          <td class="border border-slate-500 px-2.5 py-1 ${rightSelected ? 'font-bold text-navy' : ''}">${rightPos}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      document.getElementById('docPropForce').textContent = rec.proposerForce || '—';
+      document.getElementById('docPropName').textContent = rec.proposerName || '—';
+      document.getElementById('docPropContact').textContent = formatPhoneNumber(rec.proposerContact);
+      document.getElementById('docSec1Force').textContent = rec.seconder1Force || '—';
+      document.getElementById('docSec1Name').textContent = rec.seconder1Name || '—';
+      document.getElementById('docSec1Contact').textContent = formatPhoneNumber(rec.seconder1Contact);
+      document.getElementById('docSec2Force').textContent = rec.seconder2Force || '—';
+      document.getElementById('docSec2Name').textContent = rec.seconder2Name || '—';
+      document.getElementById('docSec2Contact').textContent = formatPhoneNumber(rec.seconder2Contact);
+
+      const declIdentity = formatDeclarationIdentity(rec.forceNumber, rec.rankFullName);
+      document.getElementById('docDeclName').textContent = declIdentity || 'No. ____ ____________________';
+      document.getElementById('docSubmittedDate').textContent = formatDisplayDate(rec.submittedDateText);
+
+      const sImg = document.getElementById('docSignatureImg');
+      const sigSrc = normalizeImageUrl(rec.signaturePhoto);
+      if (sigSrc) {
+        sImg.onerror = function () {
+          sImg.classList.add('hidden');
+        };
+        sImg.src = sigSrc;
+        sImg.classList.remove('hidden');
+      } else {
+        sImg.classList.add('hidden');
+      }
+    }
+
+    function togglePreSubmitPreview() {
+      isPreSubmitPreviewOpen = !isPreSubmitPreviewOpen;
+      syncLivePreview();
+      document.getElementById('printAreaContainer').classList.toggle('hidden', !isPreSubmitPreviewOpen);
+      document.getElementById('prePreviewBtnLabel').textContent = isPreSubmitPreviewOpen
+        ? 'Hide Form Preview'
+        : 'Preview My Filled Form Before Submitting';
+      if (isPreSubmitPreviewOpen) {
+        document.getElementById('printAreaContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleMintStockPreview() {
+      isMintPaperMode = !isMintPaperMode;
+      const sheet = document.getElementById('officialDocumentSheet');
+      sheet.style.backgroundColor = isMintPaperMode ? '#BFFFF1' : '#FFFFFF';
+      document.querySelectorAll('.mint-toggle-btn').forEach((btn) => {
+        btn.querySelector('span').textContent = isMintPaperMode
+          ? 'Switch to White Preview'
+          : 'Preview on RGB(191,255,241) Stock';
+      });
+    }
+
+    // =============================================================
+    // FINAL SUBMISSION TO GOOGLE APPS SCRIPT BACKEND
+    // =============================================================
+    function isAppsScriptConfigured() {
+      return APPS_SCRIPT_URL &&
+        APPS_SCRIPT_URL !== 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE' &&
+        APPS_SCRIPT_URL.startsWith('https://');
+    }
+
+    async function submitNomination() {
+      if (!document.getElementById('consentCheck').checked) {
+        showToast('Please tick the Declaration & Consent confirmation box.');
+        return;
+      }
+      if (!signatureCompressed) {
+        showToast('Please upload your signature image before submitting.');
+        return;
+      }
+
+      const btn = document.getElementById('finalSubmitBtn');
+      btn.disabled = true;
+      btn.classList.add('opacity-70');
+      btn.innerHTML = '<span>Submitting...</span>';
+
+      const record = gatherFormRecord();
+
+      if (!isAppsScriptConfigured()) {
+        populateOfficialDocument(record);
+        document.getElementById('receiptRefBadge').textContent = `Preview Ref: ${record.refCode}`;
+        goToStep(5);
+        btn.disabled = false;
+        btn.classList.remove('opacity-70');
+        btn.innerHTML = '<span>Submit Nomination</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>';
+        return;
+      }
+
+      const payload = {
+        forceNumber: record.forceNumber,
+        fullName: record.rankFullName,
+        currentStation: record.currentStation,
+        phone: "'" + record.primaryPhone,
+        email: record.emailAddress,
+        position: record.positionSought,
+        propForce: record.proposerForce,
+        propName: record.proposerName,
+        propPhone: "'" + record.proposerContact,
+        sec1Force: record.seconder1Force,
+        sec1Name: record.seconder1Name,
+        sec1Phone: "'" + record.seconder1Contact,
+        sec2Force: record.seconder2Force,
+        sec2Name: record.seconder2Name,
+        sec2Phone: "'" + record.seconder2Contact,
+        passportPhoto: record.passportPhoto,
+        signatureImage: record.signaturePhoto
+      };
+
+      try {
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          record.refCode = result.submissionId || record.refCode;
+          record.submittedDateText = result.timestamp || record.submittedDateText;
+          populateOfficialDocument(record);
+          document.getElementById('receiptRefBadge').textContent = `Reference ID: ${record.refCode}`;
+          goToStep(5);
+          showToast('Nomination officially recorded in the Electoral Commission Registry!');
+        } else {
+          throw new Error(result.message || 'Submission rejected by server.');
+        }
+      } catch (err) {
+        console.error('Apps Script submission error:', err);
+        showToast('Could not save to Google Sheets. Check your internet connection or Apps Script deployment.');
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-70');
+        btn.innerHTML = '<span>Submit Nomination</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>';
+      }
+    }
+
+    function resetCandidateForm() {
+      document.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"]').forEach((el) => {
+        el.value = '';
+        el.classList.remove('input-error');
+      });
+      document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach((el) => {
+        el.checked = false;
+      });
+      removeImage('passport');
+      removeImage('signature');
+      isPreSubmitPreviewOpen = false;
+      document.getElementById('prePreviewBtnLabel').textContent = 'Preview My Filled Form Before Submitting';
+      goToStep(0);
+    }
+
+    // =============================================================
+    // ELECTORAL COMMISSION ADMIN REGISTRY VIEW (READ-ONLY)
+    // =============================================================
+    function handleCommissionToggle() {
+      const commView = document.getElementById('commissionView');
+      if (!commView.classList.contains('hidden')) {
+        switchToCandidateView();
+        return;
+      }
+
+      if (activeCommissionPin) {
+        openCommissionView();
+      } else {
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinErrorMsg').classList.add('hidden');
+        document.getElementById('pinModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('pinInput').focus(), 80);
+      }
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.add('hidden');
+    }
+
+    async function verifyCommissionPin() {
+      const entered = document.getElementById('pinInput').value.trim();
+      if (!entered) {
+        document.getElementById('pinErrorMsg').textContent = 'Please enter your Commissioner PIN.';
+        document.getElementById('pinErrorMsg').classList.remove('hidden');
+        return;
+      }
+
+      if (!isAppsScriptConfigured()) {
+        document.getElementById('pinErrorMsg').textContent = 'Paste your APPS_SCRIPT_URL in VS Code first to connect the live registry.';
+        document.getElementById('pinErrorMsg').classList.remove('hidden');
+        return;
+      }
+
+      const unlockBtn = document.getElementById('unlockPinBtn');
+      unlockBtn.disabled = true;
+      unlockBtn.textContent = 'Verifying...';
+      document.getElementById('pinErrorMsg').classList.add('hidden');
+
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?pin=${encodeURIComponent(entered)}`);
+        const data = await res.json();
+
+        if (data.status === 'unauthorized') {
+          document.getElementById('pinErrorMsg').textContent = 'Invalid Commission PIN. Please try again.';
+          document.getElementById('pinErrorMsg').classList.remove('hidden');
+        } else if (data.status === 'success') {
+          activeCommissionPin = entered;
+          window.allNominations = mapBackendRecords(data.records || []);
+          closePinModal();
+          openCommissionView();
+          showToast('Electoral Commission Registry unlocked.');
+        } else {
+          throw new Error('Unexpected response from registry.');
+        }
+      } catch (err) {
+        console.error('PIN verification error:', err);
+        document.getElementById('pinErrorMsg').textContent = 'Unable to connect to Google Sheets registry.';
+        document.getElementById('pinErrorMsg').classList.remove('hidden');
+      } finally {
+        unlockBtn.disabled = false;
+        unlockBtn.textContent = 'Unlock Registry';
+      }
+    }
+
+    async function refreshRegistryRecords() {
+      if (!activeCommissionPin || !isAppsScriptConfigured()) return;
+      showToast('Refreshing nominations from Google Sheets...');
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?pin=${encodeURIComponent(activeCommissionPin)}`);
+        const data = await res.json();
+        if (data.status === 'success') {
+          window.allNominations = mapBackendRecords(data.records || []);
+          renderSubmissionsTable();
+          showToast('Registry updated.');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Could not refresh records.');
+      }
+    }
+
+    function mapBackendRecords(rows) {
+      return rows.map((r, idx) => ({
+        id: r.submissionId || `ROW-${idx}`,
+        refCode: r.submissionId || `EC008-${idx}`,
+        forceNumber: String(r.forceNumber || ''),
+        rankFullName: String(r.fullName || ''),
+        currentStation: String(r.currentStation || ''),
+        primaryPhone: formatPhoneNumber(r.phone),
+        emailAddress: String(r.email || ''),
+        positionSought: String(r.position || ''),
+        proposerForce: String(r.propForce || ''),
+        proposerName: String(r.propName || ''),
+        proposerContact: formatPhoneNumber(r.propPhone),
+        seconder1Force: String(r.sec1Force || ''),
+        seconder1Name: String(r.sec1Name || ''),
+        seconder1Contact: formatPhoneNumber(r.sec1Phone),
+        seconder2Force: String(r.sec2Force || ''),
+        seconder2Name: String(r.sec2Name || ''),
+        seconder2Contact: formatPhoneNumber(r.sec2Phone),
+        passportPhoto: normalizeImageUrl(r.passportPhoto),
+        passportDownloadUrl: getDirectDownloadUrl(r.passportPhoto),
+        signaturePhoto: normalizeImageUrl(r.signatureImage),
+        submittedDateText: String(r.timestamp || '')
+      })).reverse();
+    }
+
+    function openCommissionView() {
+      document.getElementById('candidateView').classList.add('hidden');
+      document.getElementById('commissionView').classList.remove('hidden');
+      document.getElementById('commissionBtnLabel').textContent = 'Candidate Form';
+      document.getElementById('printAreaContainer').classList.add('hidden');
+      document.getElementById('adminPrintToolbar').classList.add('hidden');
+      renderSubmissionsTable();
+    }
+
+    function switchToCandidateView() {
+      document.getElementById('commissionView').classList.add('hidden');
+      document.getElementById('candidateView').classList.remove('hidden');
+      document.getElementById('commissionBtnLabel').textContent = 'Commission Portal';
+      goToStep(currentStep);
+    }
+
+    window.renderSubmissionsTable = function () {
+      const tbody = document.getElementById('submissionsTableBody');
+      const filterPos = document.getElementById('positionFilterSelect').value;
+      const query = (document.getElementById('searchCandidateInput').value || '').trim().toLowerCase();
+      const list = window.allNominations || [];
+
+      document.getElementById('totalSubmissionsBadge').textContent = `${list.length} Nomination${list.length === 1 ? '' : 's'}`;
+
+      const filtered = list.filter((item) => {
+        const matchesPos = filterPos === 'ALL' || item.positionSought === filterPos;
+        const matchesQuery = !query ||
+          item.rankFullName.toLowerCase().includes(query) ||
+          item.forceNumber.toLowerCase().includes(query);
+        return matchesPos && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">No nominations found matching your filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = '';
+      filtered.forEach((rec) => {
+        const downloadLinkHtml = rec.passportDownloadUrl
+          ? `<a href="${rec.passportDownloadUrl}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-semibold">Photo</a>`
+          : '';
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50 transition';
+        tr.innerHTML = `
+          <td class="py-2.5 px-3">
+            <img src="${rec.passportPhoto || ''}" alt="Photo" onerror="this.style.visibility='hidden'" class="w-9 h-10 object-cover rounded border border-slate-200 bg-slate-100" />
+          </td>
+          <td class="py-2.5 px-3">
+            <p class="font-bold text-slate-900">${rec.rankFullName || '—'}</p>
+            <p class="text-[11px] text-slate-500">Force No: ${rec.forceNumber || '—'}</p>
+          </td>
+          <td class="py-2.5 px-3">
+            <span class="inline-block px-2 py-0.5 rounded bg-mint-paper/70 text-navy font-semibold text-[11px]">${rec.positionSought || '—'}</span>
+          </td>
+          <td class="py-2.5 px-3 hidden md:table-cell text-slate-700 font-medium">
+            ${rec.currentStation || '—'}
+          </td>
+          <td class="py-2.5 px-3 hidden md:table-cell text-slate-700">
+            ${formatPhoneNumber(rec.primaryPhone)}
+          </td>
+          <td class="py-2.5 px-3 hidden sm:table-cell text-[11px] text-slate-500">
+            ${formatDisplayDate(rec.submittedDateText)}
+          </td>
+          <td class="py-2.5 px-3 text-right">
+            <div class="inline-flex items-center gap-1.5">
+              ${downloadLinkHtml}
+              <button type="button" onclick="inspectAdminRecord('${rec.id}')" class="px-3 py-1.5 rounded-lg bg-navy hover:bg-navy-dark text-white text-[11px] font-semibold cursor-pointer">
+                View & Print A4
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    };
+
+    window.inspectAdminRecord = function (docId) {
+      const rec = (window.allNominations || []).find((item) => item.id === docId);
+      if (!rec) return;
+
+      populateOfficialDocument(rec);
+      document.getElementById('adminSelectedName').textContent = `${rec.rankFullName} (${rec.forceNumber}) — ${rec.positionSought}`;
+
+      const dlBtn = document.getElementById('adminDownloadBallotPhotoBtn');
+      if (rec.passportDownloadUrl) {
+        dlBtn.href = rec.passportDownloadUrl;
+        dlBtn.classList.remove('hidden');
+      } else {
+        dlBtn.classList.add('hidden');
+      }
+
+      document.getElementById('adminPrintToolbar').classList.remove('hidden');
+      document.getElementById('printAreaContainer').classList.remove('hidden');
+      document.getElementById('adminPrintToolbar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    // =============================================================
+    // NON-BLOCKING TOAST HELPER
+    // =============================================================
+    let toastTimeout = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      banner.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 4200);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBanner').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
