@@ -77,15 +77,18 @@
     /* Single A4 Page Print Calibration */
     @page {
       size: A4 portrait;
-      margin: 10mm 12mm;
+      margin: 8mm 10mm;
     }
 
     @media print {
-      body {
+      html, body {
+        width: 100% !important;
+        height: auto !important;
         background: #FFFFFF !important;
         background-image: none !important;
         margin: 0 !important;
         padding: 0 !important;
+        overflow: hidden !important;
       }
       .no-print {
         display: none !important;
@@ -97,6 +100,7 @@
         max-width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
+        overflow: visible !important;
       }
       #officialDocumentSheet {
         box-shadow: none !important;
@@ -105,8 +109,16 @@
         padding: 0 !important;
         margin: 0 !important;
         width: 100% !important;
+        min-width: 0 !important;
         background-color: transparent !important;
-        page-break-inside: avoid;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+      #officialDocumentSheet table {
+        font-size: 11px !important;
+        margin-bottom: 10px !important;
       }
     }
   </style>
@@ -534,8 +546,8 @@
   <!-- ========================================================= -->
   <!-- OFFICIAL SINGLE-PAGE A4 NOMINATION SHEET (PREVIEW/PRINT)  -->
   <!-- ========================================================= -->
-  <div id="printAreaContainer" class="hidden max-w-3xl mx-auto px-4 pb-12">
-    <div id="officialDocumentSheet" class="bg-white border border-slate-300 rounded-xl shadow-sm p-6 sm:p-8 text-slate-900 transition-colors">
+  <div id="printAreaContainer" class="hidden max-w-3xl mx-auto px-4 pb-12 overflow-x-auto">
+    <div id="officialDocumentSheet" class="bg-white border border-slate-300 rounded-xl shadow-sm p-4 sm:p-8 text-slate-900 transition-colors min-w-[640px] sm:min-w-0">
 
       <!-- Official Sheet Header with Your Seal -->
       <div class="flex items-center gap-4 pb-3.5 mb-4 border-b-2 border-navy">
@@ -564,7 +576,7 @@
           <tr>
             <td class="border border-slate-500 px-2.5 py-2 font-bold w-44">Force Number:</td>
             <td id="docForceNumber" class="border border-slate-500 px-2.5 py-2 font-semibold">—</td>
-            <td rowspan="5" class="border border-slate-500 p-1.5 w-40 text-center align-middle">
+            <td rowspan="5" class="border border-slate-500 p-1.5 w-40 min-w-[120px] text-center align-middle">
               <img id="docPassportImg" src="" alt="Passport Photo" class="hidden w-36 h-44 object-cover mx-auto border border-slate-300" />
               <span id="docPassportPlaceholder" class="text-[10px] text-slate-400">Passport Photo</span>
             </td>
@@ -631,7 +643,7 @@
         </tbody>
       </table>
 
-      <!-- SECTION D DECLARATION & SIGNATURE (SIGNATURE AFTER LABEL, ALL ON ONE LINE) -->
+      <!-- SECTION D DECLARATION & SIGNATURE (SIGNATURE AFTER LABEL, NO OVERLAP) -->
       <div class="bg-navy text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1">
         Section D: Aspirant Declaration and Consent
       </div>
@@ -640,15 +652,15 @@
           I, <strong id="docDeclName" class="underline">No. ____ ____________________</strong>, hereby consent to my nomination for the position marked above for the Leadership term 2027/29. I confirm that I am a member of CI Intake 008, in good standing, that the information provided above is accurate, and that I will abide by the Electoral Guidelines and accept the official election results.
         </p>
 
-        <div class="flex flex-wrap sm:flex-nowrap items-end justify-between gap-4 pt-1">
-          <div class="flex items-end gap-2 flex-1 min-w-0">
+        <div class="flex flex-col sm:flex-row print:flex-row items-start sm:items-end print:items-end justify-between gap-4 pt-1">
+          <div class="flex items-end gap-2 min-w-0">
             <span class="font-bold whitespace-nowrap">Signature of Aspirant:</span>
-            <div class="inline-flex items-end justify-center border-b border-slate-800 min-w-[160px] h-10 px-2">
+            <div class="inline-flex items-end justify-center border-b border-slate-800 w-36 sm:w-44 h-10 px-2 shrink-0">
               <img
                 id="docSignatureImg"
                 src=""
                 alt="Aspirant Signature"
-                class="hidden max-h-10 w-auto max-w-[150px] object-contain"
+                class="hidden max-h-10 w-auto max-w-[140px] object-contain"
               />
             </div>
           </div>
@@ -708,7 +720,7 @@
       'Treasurer',
       'Welfare and Disciplinary Chairperson',
       'Deputy Treasurer',
-      'DeputyWelfare and Disciplinary Chairperson'
+      'Deputy Welfare and Disciplinary Chairperson'
     ];
 
     const STEP_NAMES = [
