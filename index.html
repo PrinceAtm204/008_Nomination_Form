@@ -246,8 +246,12 @@
             <input type="text" id="forceNumber" data-req="true" placeholder="e.g. 76322" oninput="syncLivePreview()" class="field-input uppercase" />
           </div>
           <div>
-            <label for="rankFullName" class="block text-xs font-semibold text-slate-700 mb-1">Rank and Full Name <span class="text-red-600">*</span></label>
-            <input type="text" id="rankFullName" data-req="true" placeholder="e.g. DC JOHN DOE" oninput="syncLivePreview()" class="field-input uppercase" />
+            <label for="rank" class="block text-xs font-semibold text-slate-700 mb-1">Rank <span class="text-red-600">*</span></label>
+            <input type="text" id="rank" data-req="true" placeholder="e.g. DC / DCPL / DSGT" oninput="syncLivePreview()" class="field-input uppercase" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="rankFullName" class="block text-xs font-semibold text-slate-700 mb-1">Full Name <span class="text-red-600">*</span></label>
+            <input type="text" id="rankFullName" data-req="true" placeholder="e.g. JOHN DOE" oninput="syncLivePreview()" class="field-input uppercase" />
           </div>
           <div>
             <label for="currentStation" class="block text-xs font-semibold text-slate-700 mb-1">Current Station / Unit <span class="text-red-600">*</span></label>
@@ -255,7 +259,7 @@
           </div>
           <div>
             <label for="primaryPhone" class="block text-xs font-semibold text-slate-700 mb-1">Primary Phone (WhatsApp) <span class="text-red-600">*</span></label>
-            <input type="tel" id="primaryPhone" data-req="true" placeholder="e.g. 0772123456" class="field-input" />
+            <input type="tel" id="primaryPhone" data-req="true" placeholder="e.g. 0712345679" class="field-input" />
           </div>
           <div class="sm:col-span-2">
             <label for="emailAddress" class="block text-xs font-semibold text-slate-700 mb-1">Email Address <span class="text-red-600">*</span></label>
@@ -319,14 +323,15 @@
       </div>
 
       <div class="p-4 sm:p-5 space-y-3.5">
-        <p class="text-xs text-slate-600">Provide verified details for <strong>1 Proposer</strong> and <strong>2 Seconders</strong> in good standing.</p>
+        <p class="text-xs text-slate-600">Provide verified details (Force Number, Rank, Full Name & WhatsApp) for <strong>1 Proposer</strong> and <strong>2 Seconders</strong> in good standing.</p>
 
         <!-- Proposer -->
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <p class="text-[11px] font-bold uppercase tracking-wider text-navy">1. Proposer <span class="text-red-600">*</span></p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             <input type="text" id="propForce" data-req="true" placeholder="Force Number" class="field-input uppercase" />
-            <input type="text" id="propName" data-req="true" placeholder="Rank and Full Name" class="field-input uppercase" />
+            <input type="text" id="propRank" data-req="true" placeholder="Rank (e.g. CPL)" class="field-input uppercase" />
+            <input type="text" id="propName" data-req="true" placeholder="Full Name" class="field-input uppercase" />
             <input type="tel" id="propContact" data-req="true" placeholder="WhatsApp (e.g. 07...)" class="field-input" />
           </div>
         </div>
@@ -334,9 +339,10 @@
         <!-- Seconder 1 -->
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <p class="text-[11px] font-bold uppercase tracking-wider text-navy">2. Seconder 1 <span class="text-red-600">*</span></p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             <input type="text" id="sec1Force" data-req="true" placeholder="Force Number" class="field-input uppercase" />
-            <input type="text" id="sec1Name" data-req="true" placeholder="Rank and Full Name" class="field-input uppercase" />
+            <input type="text" id="sec1Rank" data-req="true" placeholder="Rank (e.g. DC)" class="field-input uppercase" />
+            <input type="text" id="sec1Name" data-req="true" placeholder="Full Name" class="field-input uppercase" />
             <input type="tel" id="sec1Contact" data-req="true" placeholder="WhatsApp (e.g. 07...)" class="field-input" />
           </div>
         </div>
@@ -344,9 +350,10 @@
         <!-- Seconder 2 -->
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <p class="text-[11px] font-bold uppercase tracking-wider text-navy">3. Seconder 2 <span class="text-red-600">*</span></p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             <input type="text" id="sec2Force" data-req="true" placeholder="Force Number" class="field-input uppercase" />
-            <input type="text" id="sec2Name" data-req="true" placeholder="Rank and Full Name" class="field-input uppercase" />
+            <input type="text" id="sec2Rank" data-req="true" placeholder="Rank (e.g. SGT)" class="field-input uppercase" />
+            <input type="text" id="sec2Name" data-req="true" placeholder="Full Name" class="field-input uppercase" />
             <input type="tel" id="sec2Contact" data-req="true" placeholder="WhatsApp (e.g. 07...)" class="field-input" />
           </div>
         </div>
@@ -369,7 +376,7 @@
         <div class="p-4 sm:p-5 space-y-4">
           <!-- Auto-populated Declaration -->
           <div class="p-3.5 rounded-xl bg-mint-soft border border-mint-border text-xs sm:text-sm text-slate-800 leading-relaxed">
-            “I, <strong id="declNamePreview" class="text-navy underline decoration-mint-deep underline-offset-2">[NO. & ASPIRANT NAME]</strong>, hereby consent to my nomination for the position of <strong id="declPosPreview" class="text-navy">[POSITION]</strong> for the Leadership term 2027/29. I confirm that I am a member of CI Intake 008, in good standing, that the information provided above is accurate, and that I will abide by the Electoral Guidelines and accept the official election results.”
+            “I, <strong id="declNamePreview" class="text-navy underline decoration-mint-deep underline-offset-2">[NO. RANK & ASPIRANT NAME]</strong>, hereby consent to my nomination for the position of <strong id="declPosPreview" class="text-navy">[POSITION]</strong> for the Leadership term 2027/29. I confirm that I am a member of CI Intake 008, in good standing, that the information provided above is accurate, and that I will abide by the Electoral Guidelines and accept the official election results.”
           </div>
 
           <!-- Mandatory Consent Checkbox -->
@@ -483,7 +490,7 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <input type="text" id="searchCandidateInput" oninput="renderSubmissionsTable()" placeholder="Search Name or Force No..." class="field-input text-xs py-1.5 w-44 sm:w-52" />
+        <input type="text" id="searchCandidateInput" oninput="renderSubmissionsTable()" placeholder="Search Rank, Name or Force No..." class="field-input text-xs py-1.5 w-44 sm:w-52" />
         <select id="positionFilterSelect" onchange="renderSubmissionsTable()" class="field-input text-xs py-1.5 w-auto">
           <option value="ALL">All Positions</option>
         </select>
@@ -503,7 +510,9 @@
           <thead>
             <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
               <th class="py-2.5 px-3 font-bold">Photo</th>
-              <th class="py-2.5 px-3 font-bold">Force No. & Aspirant</th>
+              <th class="py-2.5 px-3 font-bold">Force No.</th>
+              <th class="py-2.5 px-3 font-bold">Rank</th>
+              <th class="py-2.5 px-3 font-bold">Full Name</th>
               <th class="py-2.5 px-3 font-bold">Position Sought</th>
               <th class="py-2.5 px-3 font-bold hidden md:table-cell">Current Station</th>
               <th class="py-2.5 px-3 font-bold hidden md:table-cell">WhatsApp</th>
@@ -513,7 +522,7 @@
           </thead>
           <tbody id="submissionsTableBody" class="divide-y divide-slate-100">
             <tr>
-              <td colspan="7" class="py-8 text-center text-slate-400">Loading submitted nominations...</td>
+              <td colspan="9" class="py-8 text-center text-slate-400">Loading submitted nominations...</td>
             </tr>
           </tbody>
         </table>
@@ -539,6 +548,9 @@
           </svg>
           <span>Print Official A4 Form</span>
         </button>
+        <button type="button" onclick="closeFormPreview()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold cursor-pointer">
+          Close Preview
+        </button>
       </div>
     </div>
   </section>
@@ -547,6 +559,11 @@
   <!-- OFFICIAL SINGLE-PAGE A4 NOMINATION SHEET (PREVIEW/PRINT)  -->
   <!-- ========================================================= -->
   <div id="printAreaContainer" class="hidden max-w-3xl mx-auto px-4 pb-12 overflow-x-auto">
+    <div class="no-print flex justify-end mb-2">
+      <button type="button" onclick="closeFormPreview()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shadow-xs cursor-pointer">
+        <span>✕ Close Form Preview</span>
+      </button>
+    </div>
     <div id="officialDocumentSheet" class="bg-white border border-slate-300 rounded-xl shadow-sm p-4 sm:p-8 text-slate-900 transition-colors min-w-[640px] sm:min-w-0">
 
       <!-- Official Sheet Header with Your Seal -->
@@ -576,13 +593,17 @@
           <tr>
             <td class="border border-slate-500 px-2.5 py-2 font-bold w-44">Force Number:</td>
             <td id="docForceNumber" class="border border-slate-500 px-2.5 py-2 font-semibold">—</td>
-            <td rowspan="5" class="border border-slate-500 p-1.5 w-40 min-w-[120px] text-center align-middle">
+            <td rowspan="6" class="border border-slate-500 p-1.5 w-40 min-w-[120px] text-center align-middle">
               <img id="docPassportImg" src="" alt="Passport Photo" class="hidden w-36 h-44 object-cover mx-auto border border-slate-300" />
               <span id="docPassportPlaceholder" class="text-[10px] text-slate-400">Passport Photo</span>
             </td>
           </tr>
           <tr>
-            <td class="border border-slate-500 px-2.5 py-2 font-bold">Rank and Full Name:</td>
+            <td class="border border-slate-500 px-2.5 py-2 font-bold">Rank:</td>
+            <td id="docRank" class="border border-slate-500 px-2.5 py-2 font-bold">—</td>
+          </tr>
+          <tr>
+            <td class="border border-slate-500 px-2.5 py-2 font-bold">Full Name:</td>
             <td id="docRankFullName" class="border border-slate-500 px-2.5 py-2 font-bold">—</td>
           </tr>
           <tr>
@@ -616,27 +637,31 @@
         <thead>
           <tr class="bg-slate-100/80 text-navy">
             <th class="border border-slate-500 px-2 py-1 text-left font-bold w-24">Role</th>
-            <th class="border border-slate-500 px-2 py-1 text-left font-bold w-32">Force Number</th>
-            <th class="border border-slate-500 px-2 py-1 text-left font-bold">Rank and Full Name</th>
-            <th class="border border-slate-500 px-2 py-1 text-left font-bold w-36">Contact (WhatsApp)</th>
+            <th class="border border-slate-500 px-2 py-1 text-left font-bold w-28">Force Number</th>
+            <th class="border border-slate-500 px-2 py-1 text-left font-bold w-24">Rank</th>
+            <th class="border border-slate-500 px-2 py-1 text-left font-bold">Full Name</th>
+            <th class="border border-slate-500 px-2 py-1 text-left font-bold w-32">Contact (WhatsApp)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td class="border border-slate-500 px-2 py-1.5 font-bold">Proposer</td>
             <td id="docPropForce" class="border border-slate-500 px-2 py-1.5">—</td>
+            <td id="docPropRank" class="border border-slate-500 px-2 py-1.5 font-semibold">—</td>
             <td id="docPropName" class="border border-slate-500 px-2 py-1.5">—</td>
             <td id="docPropContact" class="border border-slate-500 px-2 py-1.5">—</td>
           </tr>
           <tr>
             <td class="border border-slate-500 px-2 py-1.5 font-bold">Seconder 1</td>
             <td id="docSec1Force" class="border border-slate-500 px-2 py-1.5">—</td>
+            <td id="docSec1Rank" class="border border-slate-500 px-2 py-1.5 font-semibold">—</td>
             <td id="docSec1Name" class="border border-slate-500 px-2 py-1.5">—</td>
             <td id="docSec1Contact" class="border border-slate-500 px-2 py-1.5">—</td>
           </tr>
           <tr>
             <td class="border border-slate-500 px-2 py-1.5 font-bold">Seconder 2</td>
             <td id="docSec2Force" class="border border-slate-500 px-2 py-1.5">—</td>
+            <td id="docSec2Rank" class="border border-slate-500 px-2 py-1.5 font-semibold">—</td>
             <td id="docSec2Name" class="border border-slate-500 px-2 py-1.5">—</td>
             <td id="docSec2Contact" class="border border-slate-500 px-2 py-1.5">—</td>
           </tr>
@@ -698,8 +723,9 @@
   </div>
 
   <!-- Compact Footer -->
-  <footer class="no-print mt-auto py-4 text-center text-[11px] text-slate-400">
-    CI Intake 008 Electoral Commission • Official Nomination Portal (2027/29 Leadership Term)
+  <footer class="no-print mt-auto py-4 text-center text-[11px] text-slate-400 space-y-0.5">
+    <p>CI Intake 008 Electoral Commission • Official Nomination Portal (2027/29 Leadership Term)</p>
+    <p>© 2026 Arajab Mukasa ATM — Designed & Developed by Arajab Mukasa ATM</p>
   </footer>
 
   <!-- ========================================================= -->
@@ -799,13 +825,12 @@
       return fileId ? `https://drive.google.com/uc?export=download&id=${fileId}` : val;
     }
 
-    function formatDeclarationIdentity(forceNo, fullName) {
+    function formatDeclarationIdentity(forceNo, rank, fullName) {
       const f = String(forceNo || '').trim().toUpperCase();
+      const r = String(rank || '').trim().toUpperCase();
       const n = String(fullName || '').trim().toUpperCase();
-      if (f && n) return `No. ${f} ${n}`;
-      if (n) return n;
-      if (f) return `No. ${f}`;
-      return '';
+      const prefix = f ? `No. ${f}` : '';
+      return [prefix, r, n].filter(Boolean).join(' ');
     }
 
     function formatDisplayDate(rawDate) {
@@ -864,7 +889,6 @@
         return;
       }
 
-      // High resolution (1200px max width, 0.95 quality) so ballot photos remain crisp in Drive
       const maxWidth = kind === 'passport' ? 1200 : 700;
       const quality = kind === 'passport' ? 0.95 : 0.90;
       const reader = new FileReader();
@@ -946,9 +970,9 @@
     }
 
     function nextFromStep1() {
-      const ok = validateFields(['forceNumber', 'rankFullName', 'currentStation', 'primaryPhone', 'emailAddress']);
+      const ok = validateFields(['forceNumber', 'rank', 'rankFullName', 'currentStation', 'primaryPhone', 'emailAddress']);
       if (!ok) {
-        showToast('Please complete all required particulars in Section A.');
+        showToast('Please complete all required particulars (including Rank) in Section A.');
         return;
       }
       if (!passportCompressed) {
@@ -969,12 +993,12 @@
 
     function nextFromStep3() {
       const ok = validateFields([
-        'propForce', 'propName', 'propContact',
-        'sec1Force', 'sec1Name', 'sec1Contact',
-        'sec2Force', 'sec2Name', 'sec2Contact'
+        'propForce', 'propRank', 'propName', 'propContact',
+        'sec1Force', 'sec1Rank', 'sec1Name', 'sec1Contact',
+        'sec2Force', 'sec2Rank', 'sec2Name', 'sec2Contact'
       ]);
       if (!ok) {
-        showToast('Please fill in all details for your Proposer and 2 Seconders.');
+        showToast('Please fill in Force Number, Rank, Full Name & WhatsApp for your Proposer and 2 Seconders.');
         return;
       }
       goToStep(4);
@@ -990,18 +1014,22 @@
       return {
         refCode: `EC008-2027-${Math.floor(1000 + Math.random() * 9000)}`,
         forceNumber: document.getElementById('forceNumber').value.trim().toUpperCase(),
+        rank: document.getElementById('rank').value.trim().toUpperCase(),
         rankFullName: document.getElementById('rankFullName').value.trim().toUpperCase(),
         currentStation: document.getElementById('currentStation').value.trim().toUpperCase(),
         primaryPhone: formatPhoneNumber(document.getElementById('primaryPhone').value),
         emailAddress: document.getElementById('emailAddress').value.trim().toLowerCase(),
         positionSought: getSelectedPosition(),
         proposerForce: document.getElementById('propForce').value.trim().toUpperCase(),
+        proposerRank: document.getElementById('propRank').value.trim().toUpperCase(),
         proposerName: document.getElementById('propName').value.trim().toUpperCase(),
         proposerContact: formatPhoneNumber(document.getElementById('propContact').value),
         seconder1Force: document.getElementById('sec1Force').value.trim().toUpperCase(),
+        seconder1Rank: document.getElementById('sec1Rank').value.trim().toUpperCase(),
         seconder1Name: document.getElementById('sec1Name').value.trim().toUpperCase(),
         seconder1Contact: formatPhoneNumber(document.getElementById('sec1Contact').value),
         seconder2Force: document.getElementById('sec2Force').value.trim().toUpperCase(),
+        seconder2Rank: document.getElementById('sec2Rank').value.trim().toUpperCase(),
         seconder2Name: document.getElementById('sec2Name').value.trim().toUpperCase(),
         seconder2Contact: formatPhoneNumber(document.getElementById('sec2Contact').value),
         passportPhoto: passportCompressed,
@@ -1012,11 +1040,12 @@
 
     function syncLivePreview() {
       const forceVal = document.getElementById('forceNumber').value;
+      const rankVal = document.getElementById('rank').value;
       const nameVal = document.getElementById('rankFullName').value;
       const posVal = getSelectedPosition();
-      const declIdentity = formatDeclarationIdentity(forceVal, nameVal);
+      const declIdentity = formatDeclarationIdentity(forceVal, rankVal, nameVal);
 
-      document.getElementById('declNamePreview').textContent = declIdentity || '[NO. & ASPIRANT NAME]';
+      document.getElementById('declNamePreview').textContent = declIdentity || '[NO. RANK & ASPIRANT NAME]';
       document.getElementById('declPosPreview').textContent = posVal || '[POSITION]';
       populateOfficialDocument(gatherFormRecord());
     }
@@ -1024,6 +1053,7 @@
     function populateOfficialDocument(rec) {
       document.getElementById('docRefCode').textContent = rec.refCode || 'PENDING';
       document.getElementById('docForceNumber').textContent = rec.forceNumber || '—';
+      document.getElementById('docRank').textContent = rec.rank || '—';
       document.getElementById('docRankFullName').textContent = rec.rankFullName || '—';
       document.getElementById('docCurrentStation').textContent = rec.currentStation || '—';
       document.getElementById('docPrimaryPhone').textContent = formatPhoneNumber(rec.primaryPhone);
@@ -1071,16 +1101,21 @@
       }
 
       document.getElementById('docPropForce').textContent = rec.proposerForce || '—';
+      document.getElementById('docPropRank').textContent = rec.proposerRank || '—';
       document.getElementById('docPropName').textContent = rec.proposerName || '—';
       document.getElementById('docPropContact').textContent = formatPhoneNumber(rec.proposerContact);
+
       document.getElementById('docSec1Force').textContent = rec.seconder1Force || '—';
+      document.getElementById('docSec1Rank').textContent = rec.seconder1Rank || '—';
       document.getElementById('docSec1Name').textContent = rec.seconder1Name || '—';
       document.getElementById('docSec1Contact').textContent = formatPhoneNumber(rec.seconder1Contact);
+
       document.getElementById('docSec2Force').textContent = rec.seconder2Force || '—';
+      document.getElementById('docSec2Rank').textContent = rec.seconder2Rank || '—';
       document.getElementById('docSec2Name').textContent = rec.seconder2Name || '—';
       document.getElementById('docSec2Contact').textContent = formatPhoneNumber(rec.seconder2Contact);
 
-      const declIdentity = formatDeclarationIdentity(rec.forceNumber, rec.rankFullName);
+      const declIdentity = formatDeclarationIdentity(rec.forceNumber, rec.rank, rec.rankFullName);
       document.getElementById('docDeclName').textContent = declIdentity || 'No. ____ ____________________';
       document.getElementById('docSubmittedDate').textContent = formatDisplayDate(rec.submittedDateText);
 
@@ -1106,6 +1141,16 @@
         : 'Preview My Filled Form Before Submitting';
       if (isPreSubmitPreviewOpen) {
         document.getElementById('printAreaContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function closeFormPreview() {
+      document.getElementById('printAreaContainer').classList.add('hidden');
+      document.getElementById('adminPrintToolbar').classList.add('hidden');
+      isPreSubmitPreviewOpen = false;
+      const previewLabel = document.getElementById('prePreviewBtnLabel');
+      if (previewLabel) {
+        previewLabel.textContent = 'Preview My Filled Form Before Submitting';
       }
     }
 
@@ -1158,18 +1203,22 @@
 
       const payload = {
         forceNumber: record.forceNumber,
+        rank: record.rank,
         fullName: record.rankFullName,
         currentStation: record.currentStation,
         phone: "'" + record.primaryPhone,
         email: record.emailAddress,
         position: record.positionSought,
         propForce: record.proposerForce,
+        propRank: record.proposerRank,
         propName: record.proposerName,
         propPhone: "'" + record.proposerContact,
         sec1Force: record.seconder1Force,
+        sec1Rank: record.seconder1Rank,
         sec1Name: record.seconder1Name,
         sec1Phone: "'" + record.seconder1Contact,
         sec2Force: record.seconder2Force,
+        sec2Rank: record.seconder2Rank,
         sec2Name: record.seconder2Name,
         sec2Phone: "'" + record.seconder2Contact,
         passportPhoto: record.passportPhoto,
@@ -1311,18 +1360,22 @@
         id: r.submissionId || `ROW-${idx}`,
         refCode: r.submissionId || `EC008-${idx}`,
         forceNumber: String(r.forceNumber || ''),
+        rank: String(r.rank || ''),
         rankFullName: String(r.fullName || ''),
         currentStation: String(r.currentStation || ''),
         primaryPhone: formatPhoneNumber(r.phone),
         emailAddress: String(r.email || ''),
         positionSought: String(r.position || ''),
         proposerForce: String(r.propForce || ''),
+        proposerRank: String(r.propRank || ''),
         proposerName: String(r.propName || ''),
         proposerContact: formatPhoneNumber(r.propPhone),
         seconder1Force: String(r.sec1Force || ''),
+        seconder1Rank: String(r.sec1Rank || ''),
         seconder1Name: String(r.sec1Name || ''),
         seconder1Contact: formatPhoneNumber(r.sec1Phone),
         seconder2Force: String(r.sec2Force || ''),
+        seconder2Rank: String(r.sec2Rank || ''),
         seconder2Name: String(r.sec2Name || ''),
         seconder2Contact: formatPhoneNumber(r.sec2Phone),
         passportPhoto: normalizeImageUrl(r.passportPhoto),
@@ -1360,12 +1413,13 @@
         const matchesPos = filterPos === 'ALL' || item.positionSought === filterPos;
         const matchesQuery = !query ||
           item.rankFullName.toLowerCase().includes(query) ||
+          item.rank.toLowerCase().includes(query) ||
           item.forceNumber.toLowerCase().includes(query);
         return matchesPos && matchesQuery;
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">No nominations found matching your filter.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">No nominations found matching your filter.</td></tr>`;
         return;
       }
 
@@ -1381,10 +1435,9 @@
           <td class="py-2.5 px-3">
             <img src="${rec.passportPhoto || ''}" alt="Photo" onerror="this.style.visibility='hidden'" class="w-9 h-10 object-cover rounded border border-slate-200 bg-slate-100" />
           </td>
-          <td class="py-2.5 px-3">
-            <p class="font-bold text-slate-900">${rec.rankFullName || '—'}</p>
-            <p class="text-[11px] text-slate-500">Force No: ${rec.forceNumber || '—'}</p>
-          </td>
+          <td class="py-2.5 px-3 font-semibold text-slate-700">${rec.forceNumber || '—'}</td>
+          <td class="py-2.5 px-3 font-bold text-navy">${rec.rank || '—'}</td>
+          <td class="py-2.5 px-3 font-bold text-slate-900">${rec.rankFullName || '—'}</td>
           <td class="py-2.5 px-3">
             <span class="inline-block px-2 py-0.5 rounded bg-mint-paper/70 text-navy font-semibold text-[11px]">${rec.positionSought || '—'}</span>
           </td>
@@ -1415,7 +1468,8 @@
       if (!rec) return;
 
       populateOfficialDocument(rec);
-      document.getElementById('adminSelectedName').textContent = `${rec.rankFullName} (${rec.forceNumber}) — ${rec.positionSought}`;
+      const rankAndName = [rec.rank, rec.rankFullName].filter(Boolean).join(' ') || '—';
+      document.getElementById('adminSelectedName').textContent = `${rankAndName} (${rec.forceNumber}) — ${rec.positionSought}`;
 
       const dlBtn = document.getElementById('adminDownloadBallotPhotoBtn');
       if (rec.passportDownloadUrl) {
