@@ -207,15 +207,15 @@
           <ul class="text-xs text-slate-700 space-y-1.5">
             <li class="flex items-start gap-2">
               <span class="text-navy font-bold">✓</span>
-              <span><strong>Passport Photo:</strong> Clear, high-resolution portrait image (JPG/PNG) suitable for official form & ballot paper printing.</span>
+              <span><strong>Passport Photo:</strong> Clear, high-resolution portrait upload (JPG/PNG) suitable for official form & ballot paper printing.</span>
             </li>
             <li class="flex items-start gap-2">
               <span class="text-navy font-bold">✓</span>
-              <span><strong>1 Proposer & 2 Seconders:</strong> Their Force Numbers, Ranks, Full Names & WhatsApp contacts.</span>
+              <span><strong>1 Proposer & 2 Seconders:</strong> Force Numbers, Ranks, Full Names & WhatsApp contacts.</span>
             </li>
             <li class="flex items-start gap-2">
               <span class="text-navy font-bold">✓</span>
-              <span><strong>Signature Image:</strong> Sign clearly with a dark pen on <strong>plain white paper</strong>, capture in bright lighting, and crop tightly.</span>
+              <span><strong>Signature Image:</strong> Sign horizontally (left-to-right) with dark ink on <strong>plain white paper</strong>; direct camera capture plus rotation & 180° flip controls are provided before submit.</span>
             </li>
           </ul>
         </div>
@@ -243,11 +243,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label for="forceNumber" class="block text-xs font-semibold text-slate-700 mb-1">Force Number <span class="text-red-600">*</span></label>
-            <input type="text" id="forceNumber" data-req="true" placeholder="e.g. 76322" oninput="syncLivePreview()" class="field-input uppercase" />
+            <input type="text" id="forceNumber" data-req="true" maxlength="5" inputmode="numeric" pattern="\d{5}" placeholder="e.g. 76322" oninput="sanitizeForceInput(this); syncLivePreview();" class="field-input uppercase" />
           </div>
           <div>
-            <label for="rank" class="block text-xs font-semibold text-slate-700 mb-1">Rank <span class="text-red-600">*</span></label>
-            <input type="text" id="rank" data-req="true" placeholder="e.g. DC / DCPL / DSGT" oninput="syncLivePreview()" class="field-input uppercase" />
+            <label for="rank" class="block text-xs font-semibold text-slate-700 mb-1">Rank<span class="text-red-600">*</span></label>
+            <input type="text" id="rank" data-req="true" minlength="2" maxlength="5" pattern="D[A-Za-z0-9/]{1,4}" placeholder="e.g. DC / DCPL / DSGT" oninput="sanitizeRankInput(this); syncLivePreview();" class="field-input uppercase" />
           </div>
           <div class="sm:col-span-2">
             <label for="rankFullName" class="block text-xs font-semibold text-slate-700 mb-1">Full Name <span class="text-red-600">*</span></label>
@@ -267,11 +267,11 @@
           </div>
         </div>
 
-        <!-- Compact Passport Upload Row -->
+        <!-- Compact Passport Upload Row (Upload Only for Ballot Clarity) -->
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div class="space-y-0.5">
             <p class="text-xs font-bold text-slate-800">Passport Photo <span class="text-red-600">*</span></p>
-            <p class="text-[11px] text-slate-500">High-resolution portrait preserved for official form & ballot printing.</p>
+            <p class="text-[11px] text-slate-500">Upload a clear, high-resolution portrait so it remains sharp on the form and ballot paper.</p>
             <label for="passportInput" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-navy border border-slate-300 text-xs font-semibold cursor-pointer transition">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
@@ -323,14 +323,14 @@
       </div>
 
       <div class="p-4 sm:p-5 space-y-3.5">
-        <p class="text-xs text-slate-600">Provide verified details (Force Number, Rank, Full Name & WhatsApp) for <strong>1 Proposer</strong> and <strong>2 Seconders</strong> in good standing.</p>
+        <p class="text-xs text-slate-600">Provide verified details (Force Number, Rank starting with D, Full Name & WhatsApp) for <strong>1 Proposer</strong> and <strong>2 Seconders</strong> in good standing.</p>
 
         <!-- Proposer -->
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <p class="text-[11px] font-bold uppercase tracking-wider text-navy">1. Proposer <span class="text-red-600">*</span></p>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-            <input type="text" id="propForce" data-req="true" placeholder="Force Number" class="field-input uppercase" />
-            <input type="text" id="propRank" data-req="true" placeholder="Rank (e.g. CPL)" class="field-input uppercase" />
+            <input type="text" id="propForce" data-req="true" maxlength="5" inputmode="numeric" pattern="\d{5}" placeholder="Force No." oninput="sanitizeForceInput(this)" class="field-input uppercase" />
+            <input type="text" id="propRank" data-req="true" minlength="2" maxlength="5" pattern="D[A-Za-z0-9/]{1,4}" placeholder="Rank (e.g. DCPL)" oninput="sanitizeRankInput(this)" class="field-input uppercase" />
             <input type="text" id="propName" data-req="true" placeholder="Full Name" class="field-input uppercase" />
             <input type="tel" id="propContact" data-req="true" placeholder="WhatsApp (e.g. 07...)" class="field-input" />
           </div>
@@ -340,8 +340,8 @@
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <p class="text-[11px] font-bold uppercase tracking-wider text-navy">2. Seconder 1 <span class="text-red-600">*</span></p>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-            <input type="text" id="sec1Force" data-req="true" placeholder="Force Number" class="field-input uppercase" />
-            <input type="text" id="sec1Rank" data-req="true" placeholder="Rank (e.g. DC)" class="field-input uppercase" />
+            <input type="text" id="sec1Force" data-req="true" maxlength="5" inputmode="numeric" pattern="\d{5}" placeholder="Force No." oninput="sanitizeForceInput(this)" class="field-input uppercase" />
+            <input type="text" id="sec1Rank" data-req="true" minlength="2" maxlength="5" pattern="D[A-Za-z0-9/]{1,4}" placeholder="Rank (e.g. DC)" oninput="sanitizeRankInput(this)" class="field-input uppercase" />
             <input type="text" id="sec1Name" data-req="true" placeholder="Full Name" class="field-input uppercase" />
             <input type="tel" id="sec1Contact" data-req="true" placeholder="WhatsApp (e.g. 07...)" class="field-input" />
           </div>
@@ -351,8 +351,8 @@
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <p class="text-[11px] font-bold uppercase tracking-wider text-navy">3. Seconder 2 <span class="text-red-600">*</span></p>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-            <input type="text" id="sec2Force" data-req="true" placeholder="Force Number" class="field-input uppercase" />
-            <input type="text" id="sec2Rank" data-req="true" placeholder="Rank (e.g. SGT)" class="field-input uppercase" />
+            <input type="text" id="sec2Force" data-req="true" maxlength="5" inputmode="numeric" pattern="\d{5}" placeholder="Force No." oninput="sanitizeForceInput(this)" class="field-input uppercase" />
+            <input type="text" id="sec2Rank" data-req="true" minlength="2" maxlength="5" pattern="D[A-Za-z0-9/]{1,4}" placeholder="Rank (e.g. DSGT)" oninput="sanitizeRankInput(this)" class="field-input uppercase" />
             <input type="text" id="sec2Name" data-req="true" placeholder="Full Name" class="field-input uppercase" />
             <input type="tel" id="sec2Contact" data-req="true" placeholder="WhatsApp (e.g. 07...)" class="field-input" />
           </div>
@@ -376,7 +376,7 @@
         <div class="p-4 sm:p-5 space-y-4">
           <!-- Auto-populated Declaration -->
           <div class="p-3.5 rounded-xl bg-mint-soft border border-mint-border text-xs sm:text-sm text-slate-800 leading-relaxed">
-            “I, <strong id="declNamePreview" class="text-navy underline decoration-mint-deep underline-offset-2">[NO. RANK & ASPIRANT NAME]</strong>, hereby consent to my nomination for the position of <strong id="declPosPreview" class="text-navy">[POSITION]</strong> for the Leadership term 2027/29. I confirm that I am a member of CI Intake 008, in good standing, that the information provided above is accurate, and that I will abide by the Electoral Guidelines and accept the official election results.”
+            “I, <strong id="declNamePreview" class="text-navy underline decoration-mint-deep underline-offset-2">[ NO. RANK & ASPIRANT NAME ]</strong>, hereby consent to my nomination for the position of <strong id="declPosPreview" class="text-navy">[ POSITION ]</strong> for the Leadership term 2027/29. I confirm that I am a member of CI Intake 008, in good standing, that the information provided above is accurate, and that I will abide by the Electoral Guidelines and accept the official election results.”
           </div>
 
           <!-- Mandatory Consent Checkbox -->
@@ -387,23 +387,41 @@
             </span>
           </label>
 
-          <!-- Signature Image Upload -->
+          <!-- Signature Image Direct Camera + Gallery Upload + Orientation Controls -->
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div class="space-y-0.5">
               <p class="text-xs font-bold text-slate-800">Aspirant Signature Image <span class="text-red-600">*</span></p>
-              <p class="text-[11px] text-slate-500">Sign with dark ink on plain white paper, photograph clearly & crop tightly.</p>
-              <label for="signatureInput" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-navy border border-slate-300 text-xs font-semibold cursor-pointer transition">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                </svg>
-                <span id="signatureBtnText">Upload Signature</span>
-              </label>
-              <input type="file" id="signatureInput" accept="image/*" class="hidden" onchange="processImageFile(event, 'signature')" />
+              <p class="text-[11px] text-slate-500">Sign horizontally (left-to-right) with dark ink on plain white paper. Take directly with your camera or pick from gallery, then rotate/flip if needed.</p>
+              <div class="mt-2 flex flex-wrap items-center gap-2">
+                <label for="signatureCameraInput" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy hover:bg-navy-dark text-white text-xs font-semibold cursor-pointer transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span id="signatureCameraBtnText">Take Signature Photo</span>
+                </label>
+                <input type="file" id="signatureCameraInput" accept="image/*" capture="environment" class="hidden" onchange="processImageFile(event, 'signature')" />
+
+                <label for="signatureInput" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-navy border border-slate-300 text-xs font-semibold cursor-pointer transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                  </svg>
+                  <span id="signatureBtnText">Gallery / Files</span>
+                </label>
+                <input type="file" id="signatureInput" accept="image/*" class="hidden" onchange="processImageFile(event, 'signature')" />
+              </div>
             </div>
 
-            <div id="signatureThumbWrap" class="hidden items-center gap-2.5 bg-white p-1.5 rounded-lg border border-slate-200">
-              <img id="signatureThumb" src="" alt="Signature" class="h-11 max-w-[130px] object-contain rounded border border-slate-200 px-1.5" />
-              <button type="button" onclick="removeImage('signature')" class="text-[11px] text-red-600 hover:underline font-medium pr-1 cursor-pointer">Remove</button>
+            <div id="signatureThumbWrap" class="hidden flex-col items-end gap-1.5 bg-white p-2 rounded-lg border border-slate-200">
+              <div class="flex items-center gap-2">
+                <img id="signatureThumb" src="" alt="Signature" class="h-12 max-w-[170px] object-contain rounded border border-slate-200 px-1.5" />
+                <button type="button" onclick="removeImage('signature')" class="text-[11px] text-red-600 hover:underline font-medium pr-1 cursor-pointer">Remove</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-1">
+                <button type="button" onclick="transformSignature('ccw90')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-semibold text-slate-700 cursor-pointer">↺ 90° Left</button>
+                <button type="button" onclick="transformSignature('cw90')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-semibold text-slate-700 cursor-pointer">↻ 90° Right</button>
+                <button type="button" onclick="transformSignature('flip180')" class="px-2 py-0.5 rounded bg-mint-paper/80 hover:bg-mint-paper text-[10px] font-bold text-navy cursor-pointer">⇅ Flip 180°</button>
+              </div>
             </div>
           </div>
 
@@ -668,7 +686,7 @@
         </tbody>
       </table>
 
-      <!-- SECTION D DECLARATION & SIGNATURE (SIGNATURE AFTER LABEL, NO OVERLAP) -->
+      <!-- SECTION D DECLARATION & SIGNATURE (LANDSCAPE FRAME, NO OVERLAP) -->
       <div class="bg-navy text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1">
         Section D: Aspirant Declaration and Consent
       </div>
@@ -680,12 +698,12 @@
         <div class="flex flex-col sm:flex-row print:flex-row items-start sm:items-end print:items-end justify-between gap-4 pt-1">
           <div class="flex items-end gap-2 min-w-0">
             <span class="font-bold whitespace-nowrap">Signature of Aspirant:</span>
-            <div class="inline-flex items-end justify-center border-b border-slate-800 w-36 sm:w-44 h-10 px-2 shrink-0">
+            <div class="inline-flex items-end justify-center border-b border-slate-800 w-48 sm:w-56 h-12 px-2 shrink-0 overflow-hidden">
               <img
                 id="docSignatureImg"
                 src=""
                 alt="Aspirant Signature"
-                class="hidden max-h-10 w-auto max-w-[140px] object-contain"
+                class="hidden max-h-11 w-auto max-w-[210px] object-contain"
               />
             </div>
           </div>
@@ -758,6 +776,9 @@
       'Submission Receipt & Print'
     ];
 
+    const FORCE_NO_REGEX = /^\d{5}$/;
+    const DETECTIVE_RANK_REGEX = /^D[A-Z0-9/]{1,4}$/;
+
     let currentStep = 0;
     let passportCompressed = '';
     let signatureCompressed = '';
@@ -788,8 +809,16 @@
     });
 
     // =============================================================
-    // FORMATTING & IMAGE NORMALIZATION HELPERS
+    // SHARED INPUT SANITIZERS & FORMATTERS (ALL ROLES)
     // =============================================================
+    function sanitizeForceInput(el) {
+      el.value = String(el.value || '').replace(/\D/g, '').slice(0, 5);
+    }
+
+    function sanitizeRankInput(el) {
+      el.value = String(el.value || '').toUpperCase().replace(/[^A-Z0-9/]/g, '').slice(0, 5);
+    }
+
     function formatPhoneNumber(raw) {
       let s = String(raw || '').trim();
       if (!s || s.toUpperCase().includes('ERROR')) return '—';
@@ -877,7 +906,7 @@
     }
 
     // =============================================================
-    // CLIENT-SIDE HIGH-RES IMAGE PROCESSING (BALLOT-READY)
+    // CLIENT-SIDE HIGH-RES IMAGE PROCESSING & SIGNATURE ORIENTATION
     // =============================================================
     function processImageFile(event, kind) {
       const file = event.target.files[0];
@@ -889,8 +918,8 @@
         return;
       }
 
-      const maxWidth = kind === 'passport' ? 1200 : 700;
-      const quality = kind === 'passport' ? 0.95 : 0.90;
+      const maxWidth = kind === 'passport' ? 1200 : 800;
+      const quality = kind === 'passport' ? 0.95 : 0.92;
       const reader = new FileReader();
 
       reader.onload = function (e) {
@@ -925,13 +954,47 @@
             document.getElementById('signatureThumb').src = compressedDataUrl;
             document.getElementById('signatureThumbWrap').classList.remove('hidden');
             document.getElementById('signatureThumbWrap').classList.add('flex');
-            document.getElementById('signatureBtnText').textContent = 'Change Signature';
+            document.getElementById('signatureBtnText').textContent = 'Change Gallery Photo';
+            const camBtnText = document.getElementById('signatureCameraBtnText');
+            if (camBtnText) camBtnText.textContent = 'Retake Signature';
           }
           syncLivePreview();
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
+    }
+
+    function transformSignature(mode) {
+      if (!signatureCompressed) return;
+      const img = new Image();
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+
+        if (mode === 'flip180') {
+          canvas.width = img.width;
+          canvas.height = img.height;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.translate(canvas.width / 2, canvas.height / 2);
+          ctx.rotate(Math.PI);
+          ctx.drawImage(img, -img.width / 2, -img.height / 2);
+        } else {
+          canvas.width = img.height;
+          canvas.height = img.width;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.translate(canvas.width / 2, canvas.height / 2);
+          ctx.rotate(mode === 'cw90' ? Math.PI / 2 : -Math.PI / 2);
+          ctx.drawImage(img, -img.width / 2, -img.height / 2);
+        }
+
+        signatureCompressed = canvas.toDataURL('image/jpeg', 0.92);
+        document.getElementById('signatureThumb').src = signatureCompressed;
+        syncLivePreview();
+      };
+      img.src = signatureCompressed;
     }
 
     function removeImage(kind) {
@@ -944,9 +1007,13 @@
       } else {
         signatureCompressed = '';
         document.getElementById('signatureInput').value = '';
+        const camInput = document.getElementById('signatureCameraInput');
+        if (camInput) camInput.value = '';
         document.getElementById('signatureThumbWrap').classList.add('hidden');
         document.getElementById('signatureThumbWrap').classList.remove('flex');
-        document.getElementById('signatureBtnText').textContent = 'Upload Signature';
+        document.getElementById('signatureBtnText').textContent = 'Gallery / Files';
+        const camBtnText = document.getElementById('signatureCameraBtnText');
+        if (camBtnText) camBtnText.textContent = 'Take Signature Photo';
       }
       syncLivePreview();
     }
@@ -969,10 +1036,40 @@
       return valid;
     }
 
+    function validateForceAndRankForIds(forceIds, rankIds) {
+      for (const id of forceIds) {
+        const el = document.getElementById(id);
+        const val = (el.value || '').trim();
+        if (!FORCE_NO_REGEX.test(val)) {
+          el.classList.add('input-error');
+          el.focus();
+          showToast('Force Numbers must be strictly 5 digits (e.g. 76322).');
+          return false;
+        }
+        el.classList.remove('input-error');
+      }
+
+      for (const id of rankIds) {
+        const el = document.getElementById(id);
+        const val = (el.value || '').trim().toUpperCase();
+        if (!DETECTIVE_RANK_REGEX.test(val)) {
+          el.classList.add('input-error');
+          el.focus();
+          showToast('Ranks must start with D and be 2–5 characters (e.g. DC, DCPL, DSGT).');
+          return false;
+        }
+        el.classList.remove('input-error');
+      }
+      return true;
+    }
+
     function nextFromStep1() {
       const ok = validateFields(['forceNumber', 'rank', 'rankFullName', 'currentStation', 'primaryPhone', 'emailAddress']);
       if (!ok) {
         showToast('Please complete all required particulars (including Rank) in Section A.');
+        return;
+      }
+      if (!validateForceAndRankForIds(['forceNumber'], ['rank'])) {
         return;
       }
       if (!passportCompressed) {
@@ -999,6 +1096,12 @@
       ]);
       if (!ok) {
         showToast('Please fill in Force Number, Rank, Full Name & WhatsApp for your Proposer and 2 Seconders.');
+        return;
+      }
+      if (!validateForceAndRankForIds(
+        ['propForce', 'sec1Force', 'sec2Force'],
+        ['propRank', 'sec1Rank', 'sec2Rank']
+      )) {
         return;
       }
       goToStep(4);
@@ -1180,7 +1283,13 @@
         return;
       }
       if (!signatureCompressed) {
-        showToast('Please upload your signature image before submitting.');
+        showToast('Please capture or upload your signature image before submitting.');
+        return;
+      }
+      if (!validateForceAndRankForIds(
+        ['forceNumber', 'propForce', 'sec1Force', 'sec2Force'],
+        ['rank', 'propRank', 'sec1Rank', 'sec2Rank']
+      )) {
         return;
       }
 
@@ -1382,7 +1491,7 @@
         passportDownloadUrl: getDirectDownloadUrl(r.passportPhoto),
         signaturePhoto: normalizeImageUrl(r.signatureImage),
         submittedDateText: String(r.timestamp || '')
-      })).reverse();
+      }));
     }
 
     function openCommissionView() {
