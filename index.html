@@ -323,7 +323,7 @@
       </div>
 
       <div class="p-4 sm:p-5 space-y-3.5">
-        <p class="text-xs text-slate-600">Provide verified details (Force Number, Rank starting with D, Full Name & WhatsApp) for <strong>1 Proposer</strong> and <strong>2 Seconders</strong> in good standing.</p>
+        <p class="text-xs text-slate-600">Provide verified details (Force Number, Rank starting with D, Full Name & WhatsApp) for <strong>1 Proposer</strong> and <strong>2 Seconders</strong> in good standing. Each member may appear up to <strong>2 times</strong> across Proposer/Seconder roles combined (never proposing and seconding the same candidate).</p>
 
         <!-- Proposer -->
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
@@ -779,6 +779,21 @@
     const FORCE_NO_REGEX = /^\d{5}$/;
     const DETECTIVE_RANK_REGEX = /^D[A-Z0-9/]{1,4}$/;
 
+    const FIELD_STEP_MAP = {
+      forceNumber: 1,
+      rank: 1,
+      rankFullName: 1,
+      currentStation: 1,
+      primaryPhone: 1,
+      emailAddress: 1,
+      propForce: 3,
+      propRank: 3,
+      sec1Force: 3,
+      sec1Rank: 3,
+      sec2Force: 3,
+      sec2Rank: 3
+    };
+
     let currentStep = 0;
     let passportCompressed = '';
     let signatureCompressed = '';
@@ -876,7 +891,7 @@
     }
 
     // =============================================================
-    // STEP NAVIGATION
+    // STEP NAVIGATION & REJECTION ROUTING
     // =============================================================
     function goToStep(step) {
       document.querySelectorAll('.step-pane').forEach((pane) => pane.classList.add('hidden'));
@@ -903,6 +918,21 @@
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function focusRejectedField(fieldId) {
+      if (!fieldId) return;
+      const targetStep = FIELD_STEP_MAP[fieldId];
+      if (typeof targetStep === 'number') {
+        goToStep(targetStep);
+      }
+      setTimeout(() => {
+        const el = document.getElementById(fieldId);
+        if (!el) return;
+        el.classList.add('input-error');
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.focus();
+      }, 150);
     }
 
     // =============================================================
@@ -1104,6 +1134,16 @@
       )) {
         return;
       }
+      const formForceNos = [
+        document.getElementById('forceNumber').value.trim(),
+        document.getElementById('propForce').value.trim(),
+        document.getElementById('sec1Force').value.trim(),
+        document.getElementById('sec2Force').value.trim()
+      ];
+      if (new Set(formForceNos).size !== 4) {
+        showToast('Aspirant, Proposer, Seconder 1, and Seconder 2 must be 4 different Force Numbers.');
+        return;
+      }
       goToStep(4);
     }
 
@@ -1292,6 +1332,17 @@
       )) {
         return;
       }
+      const formForceNos = [
+        document.getElementById('forceNumber').value.trim(),
+        document.getElementById('propForce').value.trim(),
+        document.getElementById('sec1Force').value.trim(),
+        document.getElementById('sec2Force').value.trim()
+      ];
+      if (new Set(formForceNos).size !== 4) {
+        showToast('Aspirant, Proposer, Seconder 1, and Seconder 2 must be 4 different Force Numbers.');
+        focusRejectedField('propForce');
+        return;
+      }
 
       const btn = document.getElementById('finalSubmitBtn');
       btn.disabled = true;
@@ -1351,7 +1402,10 @@
           goToStep(5);
           showToast('Nomination officially recorded in the Electoral Commission Registry!');
         } else {
-          throw new Error(result.message || 'Submission rejected by server.');
+          showToast(result.message || 'Submission rejected by server.');
+          if (result.field) {
+            focusRejectedField(result.field);
+          }
         }
       } catch (err) {
         console.error('Apps Script submission error:', err);
