@@ -89,6 +89,8 @@
         margin: 0 !important;
         padding: 0 !important;
         overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
       .no-print {
         display: none !important;
@@ -104,17 +106,33 @@
       }
       #officialDocumentSheet {
         box-shadow: none !important;
-        border: none !important;
+        border: 1px solid #CBD5E1 !important;
         border-radius: 0 !important;
-        padding: 0 !important;
+        padding: 16px 20px !important;
         margin: 0 !important;
         width: 100% !important;
         min-width: 0 !important;
-        background-color: transparent !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
         page-break-after: avoid !important;
         break-after: avoid !important;
+      }
+      #officialDocumentSheet[data-print-bg="mint"] {
+        background-color: #BFFFF1 !important;
+      }
+      #officialDocumentSheet[data-print-bg="white"] {
+        background-color: #FFFFFF !important;
+      }
+      #officialDocumentSheet[data-print-colors="off"] .bg-navy {
+        background-color: transparent !important;
+        color: #1A2B6D !important;
+        border: 1px solid #1A2B6D !important;
+      }
+      #officialDocumentSheet[data-print-colors="off"] [class*="bg-slate-100"] {
+        background-color: transparent !important;
+        color: #1A2B6D !important;
       }
       #officialDocumentSheet table {
         font-size: 11px !important;
@@ -474,6 +492,15 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <select id="receiptPrintBgSelect" onchange="syncPrintControls('receipt')" class="field-input text-xs py-2 w-auto bg-white">
+            <option value="white">Paper: White</option>
+            <option value="mint">Paper: Mint RGB(191,255,241)</option>
+          </select>
+          <select id="receiptPrintColorSelect" onchange="syncPrintControls('receipt')" class="field-input text-xs py-2 w-auto bg-white">
+            <option value="on">Headers: Full Color</option>
+            <option value="off">Headers: Outline / Ink-Saver</option>
+          </select>
+
           <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-navy hover:bg-navy-dark text-white text-xs font-semibold shadow-xs cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
@@ -557,8 +584,16 @@
         <a id="adminDownloadBallotPhotoBtn" href="#" target="_blank" rel="noopener" class="hidden px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-navy border border-slate-300 text-xs font-semibold">
           Download Ballot Photo
         </a>
+        <select id="adminPrintBgSelect" onchange="syncPrintControls('admin')" class="field-input text-xs py-1.5 w-auto bg-white">
+          <option value="white">Paper: White</option>
+          <option value="mint">Paper: Mint RGB(191,255,241)</option>
+        </select>
+        <select id="adminPrintColorSelect" onchange="syncPrintControls('admin')" class="field-input text-xs py-1.5 w-auto bg-white">
+          <option value="on">Headers: Full Color</option>
+          <option value="off">Headers: Outline / Ink-Saver</option>
+        </select>
         <button type="button" onclick="toggleMintStockPreview()" class="mint-toggle-btn px-3 py-1.5 rounded-lg bg-white hover:bg-mint-paper text-navy border border-mint-deep/30 text-xs font-semibold cursor-pointer">
-          Preview on RGB(191,255,241) Stock
+          <span>Preview on RGB(191,255,241) Stock</span>
         </button>
         <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-navy hover:bg-navy-dark text-white text-xs font-bold shadow-xs cursor-pointer">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -582,7 +617,7 @@
         <span>✕ Close Form Preview</span>
       </button>
     </div>
-    <div id="officialDocumentSheet" class="bg-white border border-slate-300 rounded-xl shadow-sm p-4 sm:p-8 text-slate-900 transition-colors min-w-[640px] sm:min-w-0">
+    <div id="officialDocumentSheet" data-print-bg="white" data-print-colors="on" class="bg-white border border-slate-300 rounded-xl shadow-sm p-4 sm:p-8 text-slate-900 transition-colors min-w-[640px] sm:min-w-0">
 
       <!-- Official Sheet Header with Your Seal -->
       <div class="flex items-center gap-4 pb-3.5 mb-4 border-b-2 border-navy">
@@ -597,7 +632,7 @@
             ASPIRANT NOMINATION FORM 2027/29
           </h2>
           <p class="text-[11px] italic text-slate-600 mt-0.5">
-            Transparency and Fairness  |  Official Candidate Nomination Record  |  Ref: <span id="docRefCode" class="font-semibold">PENDING</span>
+            Transparency and Fairness  |  Official Candidate Nomination Record  |  Ref: <span id="docRefCode" class="font-semibold">PENDING</span>
           </p>
         </div>
       </div>
@@ -799,6 +834,7 @@
     let signatureCompressed = '';
     let isPreSubmitPreviewOpen = false;
     let isMintPaperMode = false;
+    let printColorsEnabled = true;
     let activeCommissionPin = '';
     window.allNominations = [];
 
@@ -821,6 +857,8 @@
         opt.textContent = pos;
         filterSelect.appendChild(opt);
       });
+
+      applyPrintOptions();
     });
 
     // =============================================================
@@ -1297,15 +1335,46 @@
       }
     }
 
+    function applyPrintOptions() {
+      const sheet = document.getElementById('officialDocumentSheet');
+      if (!sheet) return;
+      sheet.style.backgroundColor = isMintPaperMode ? '#BFFFF1' : '#FFFFFF';
+      sheet.setAttribute('data-print-bg', isMintPaperMode ? 'mint' : 'white');
+      sheet.setAttribute('data-print-colors', printColorsEnabled ? 'on' : 'off');
+
+      ['receiptPrintBgSelect', 'adminPrintBgSelect'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = isMintPaperMode ? 'mint' : 'white';
+      });
+      ['receiptPrintColorSelect', 'adminPrintColorSelect'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = printColorsEnabled ? 'on' : 'off';
+      });
+
+      document.querySelectorAll('.mint-toggle-btn').forEach((btn) => {
+        const span = btn.querySelector('span');
+        if (span) {
+          span.textContent = isMintPaperMode
+            ? 'Switch to White Preview'
+            : 'Preview on RGB(191,255,241) Stock';
+        }
+      });
+    }
+
+    function syncPrintControls(source) {
+      const bgId = source === 'admin' ? 'adminPrintBgSelect' : 'receiptPrintBgSelect';
+      const colorId = source === 'admin' ? 'adminPrintColorSelect' : 'receiptPrintColorSelect';
+      const bgEl = document.getElementById(bgId);
+      const colorEl = document.getElementById(colorId);
+
+      if (bgEl) isMintPaperMode = bgEl.value === 'mint';
+      if (colorEl) printColorsEnabled = colorEl.value === 'on';
+      applyPrintOptions();
+    }
+
     function toggleMintStockPreview() {
       isMintPaperMode = !isMintPaperMode;
-      const sheet = document.getElementById('officialDocumentSheet');
-      sheet.style.backgroundColor = isMintPaperMode ? '#BFFFF1' : '#FFFFFF';
-      document.querySelectorAll('.mint-toggle-btn').forEach((btn) => {
-        btn.querySelector('span').textContent = isMintPaperMode
-          ? 'Switch to White Preview'
-          : 'Preview on RGB(191,255,241) Stock';
-      });
+      applyPrintOptions();
     }
 
     // =============================================================
